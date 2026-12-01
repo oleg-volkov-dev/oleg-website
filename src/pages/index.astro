@@ -1,0 +1,87 @@
+---
+const github = "https://github.com/oleg-volkov-dev";
+const projects = [
+  {
+    name: "DriftWatch",
+    question: "When should a new model replace the one in production?",
+    description: "A local ML pipeline monitors synthetic payment data for drift and compares candidate models against the current model on the same held-out data.",
+    tools: "Python · MLflow · Evidently",
+    repo: "DriftWatch",
+  },
+  {
+    name: "CanaryVision",
+    question: "Would a rollout catch an image classifier with the wrong labels?",
+    description: "A FastAPI service rolls out MobileNetV3 in stages. A deliberately broken label map demonstrates how a failed model check triggers rollback.",
+    tools: "PyTorch · FastAPI · GitHub Actions",
+    repo: "canary-vision",
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Oleg Volkov’s engineering portfolio. GPU training, ML infrastructure, model monitoring, and deployment." />
+    <title>Oleg Volkov | ML Infrastructure Engineer</title>
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="#top">Oleg Volkov</a>
+      <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href={github}>GitHub ↗</a></nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="headline">
+        <p class="role">ML infrastructure engineer · Haifa, Israel</p>
+        <h1 id="headline">I build systems for training and shipping <em>ML models.</em></h1>
+        <p class="summary">I work on GPU training pipelines, model deployment, and the checks that tell us when a release is ready.</p>
+      </section>
+      <section id="projects" aria-labelledby="project-heading">
+        <h2 id="project-heading">Selected projects</h2>
+        <div class="cards">
+          {projects.map(project => (
+            <article>
+              <h3>{project.name}</h3>
+              <p class="question">{project.question}</p>
+              <p>{project.description}</p>
+              <p class="tools">{project.tools}</p>
+              <a href={github + "/" + project.repo} aria-label={"View " + project.name + " on GitHub"}>View repository ↗</a>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #192d28;
+    --muted: #485c54;
+    --accent: #22654e;
+    --line: #c4cfc4;
+    font-family: Inter, system-ui, sans-serif;
+    background: #f5f5ec;
+    color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { max-width: 76rem; margin: auto; padding: 0 clamp(1.25rem, 6vw, 5rem) 4rem; }
+  header, nav { display: flex; align-items: center; gap: 1.25rem; }
+  header { justify-content: space-between; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:hover { color: #132f22; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .wordmark { color: var(--ink); font-weight: 750; text-decoration: none; }
+  .intro { padding: clamp(3rem, 8vw, 7rem) 0; }
+  .role, .tools { font-size: .88rem; color: var(--accent); }
+  h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 500; }
+  h1 { font-size: clamp(2.9rem, 6.8vw, 6rem); max-width: 18ch; line-height: 1.02; letter-spacing: -.045em; margin: 1rem 0; }
+  h1 em { color: var(--accent); }
+  .summary { font-size: 1.15rem; max-width: 55ch; color: var(--muted); line-height: 1.55; }
+  h2 { font-size: 2rem; margin: 0 0 1rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+  article { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-top: 3px solid var(--accent); background: #fcfcf6; }
+  h3 { font-size: 2rem; margin: 0; }
+  article p { line-height: 1.55; color: var(--muted); }
+  .question { color: var(--ink); font-weight: 650; }
+</style>
