@@ -3,10 +3,68 @@
 An Astro portfolio for oleg-volkov.com. Edit the homepage and project list in
 `src/pages/index.astro`.
 
+The homepage has Overview and Projects tabs, with direct links at `#overview`
+and `#projects`. To add your photo, put it in `public/portrait.jpg` and set
+`portrait` to `"/portrait.jpg"` near the top of `src/pages/index.astro`.
+
 ## Run locally
 
-Use Node.js 24. Run `npm ci` and `npm run dev`. Open the local address printed
-in the terminal. Run `npm run build` to produce the static site in `dist/`.
+### With Docker (recommended)
+
+Start Docker Desktop, then from this repository run:
+
+```sh
+./scripts/dev.sh up
+```
+
+This installs the locked dependencies inside Docker, starts the site in the
+background, and waits until it responds. Open <http://localhost:4321>.
+Edits to the source files reload automatically. No local Node.js install is needed.
+Run the same command after changing dependencies; it recreates the development
+container, and each container start runs `npm ci`.
+
+When finished:
+
+```sh
+./scripts/dev.sh down
+```
+
+This runs `docker compose down`, which is enough to stop this Docker setup:
+it stops and removes the project's containers and network. It keeps the Docker
+image and dependency volume so they can be reused. It also keeps local files
+such as `node_modules/`, `.astro/`, and `dist/`; these are ignored by Git.
+Docker Desktop itself remains running; you can quit it afterward if desired.
+
+Other useful commands:
+
+```sh
+./scripts/dev.sh logs    # Follow logs; Ctrl+C only exits the log viewer
+./scripts/dev.sh status  # Check container status
+```
+
+For a fresh Docker dependency volume, run `docker compose down --volumes`.
+This deletes the project's Docker dependency volume; the next `up` reinstalls it.
+It does not delete your source files or local `node_modules/`.
+
+### Without Docker
+
+Use Node.js 24:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed in the terminal. Press **Ctrl+C** in that terminal
+to stop the server. `docker compose down` does not stop a server launched directly
+with npm. Run `npm run build` to produce the static site in `dist/`.
+
+### What belongs in Git
+
+Commit source files, configuration, scripts, `package.json`, and
+`package-lock.json`. The `.gitignore` excludes installed dependencies, generated
+output, local environment files, logs, and editor/OS files. Ignoring these files
+keeps them out of Git's changes list without deleting them from disk.
 
 ## Publish
 
