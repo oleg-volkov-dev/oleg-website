@@ -15,6 +15,17 @@ const educationGroups = [
   { title: "University degree", entries: degrees, empty: "Degree details coming soon." },
   { title: "Certifications", entries: certifications, empty: "Certification details coming soon." },
 ];
+type WorkExperience = {
+  role: string;
+  company: string;
+  period: string;
+  location?: string;
+  description?: string;
+  highlights?: string[];
+  url?: string;
+};
+// Add roles here, most recent first. The URL can link to the employer.
+const workExperience: WorkExperience[] = [];
 const projects = [
   {
     name: "DriftWatch",
@@ -50,6 +61,7 @@ const projects = [
         <a id="tab-overview" class="tab" href="#overview">Overview</a>
         <a id="tab-projects" class="tab" href="#projects">Projects <span class="tab-count">{projects.length}</span></a>
         <a id="tab-education" class="tab" href="#education">Education</a>
+        <a id="tab-experience" class="tab" href="#experience">Experience</a>
       </nav>
       <div class="panels">
       <section id="overview" class="panel intro" aria-labelledby="headline">
@@ -117,6 +129,38 @@ const projects = [
             </article>
           ))}
         </div>
+      </section>
+      <section id="experience" class="panel experience" aria-labelledby="experience-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Professional background</p>
+          <h2 id="experience-heading">Work <em>experience.</em></h2>
+          <p class="summary">My roles, the teams I’ve worked with, and the contributions I’ve made.</p>
+        </div>
+        {workExperience.length > 0 ? (
+          <ol class="experience-list">
+            {workExperience.map(job => (
+              <li>
+                <article>
+                  <p class="experience-period">{job.period}</p>
+                  <h3>{job.role}</h3>
+                  <p class="experience-company">{job.company}{job.location && <span> · {job.location}</span>}</p>
+                  {job.description && <p>{job.description}</p>}
+                  {job.highlights && job.highlights.length > 0 && (
+                    <ul class="experience-highlights">
+                      {job.highlights.map(highlight => <li>{highlight}</li>)}
+                    </ul>
+                  )}
+                  {job.url && <a href={job.url} aria-label={"Visit " + job.company + " website"}>Visit company</a>}
+                </article>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <article>
+            <h3>Professional experience</h3>
+            <p>Work experience details coming soon.</p>
+          </article>
+        )}
       </section>
       </div>
     </main>
@@ -213,11 +257,12 @@ const projects = [
   .wordmark { color: var(--ink); font-weight: 750; text-decoration: none; }
   .wordmark span { display: block; font-size: .875rem; color: var(--muted); font-weight: 400; margin-top: .3rem; }
   .github-link { font-size: .94rem; }
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; isolation: isolate; width: fit-content; max-width: 100%; margin-top: 2rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; gap: .25rem; }
-  .tabs::before { content: ""; position: absolute; z-index: -1; inset: .3rem auto .3rem .3rem; width: calc((100% - 1.1rem) / 3); background: var(--ink); border-radius: 999px; opacity: 0; transition: transform 380ms cubic-bezier(.22, 1, .36, 1); }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; isolation: isolate; width: fit-content; max-width: 100%; margin-top: 2rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; gap: .25rem; }
+  .tabs::before { content: ""; position: absolute; z-index: -1; inset: .3rem auto .3rem .3rem; width: calc((100% - 1.35rem) / 4); background: var(--ink); border-radius: 999px; opacity: 0; transition: transform 380ms cubic-bezier(.22, 1, .36, 1); }
   .tabs[data-active]::before { opacity: 1; }
   .tabs[data-active="1"]::before { transform: translateX(calc(100% + .25rem)); }
   .tabs[data-active="2"]::before { transform: translateX(calc(200% + .5rem)); }
+  .tabs[data-active="3"]::before { transform: translateX(calc(300% + .75rem)); }
   .tab { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 1.3rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 550; transition: color 200ms; }
   .tab[aria-selected="true"] { color: #fcfcf6; }
   .tab-count { font-size: .75rem; opacity: .75; }
@@ -259,6 +304,13 @@ const projects = [
   .credentials h4 { font-size: 1.1rem; line-height: 1.4; margin: 0; }
   .credentials p { margin: .5rem 0 1rem; }
   .credentials .credential-period { font-size: .875rem; color: var(--accent); margin: 0 0 .5rem; }
+  .experience-list { display: grid; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+  .experience .experience-period { font-size: .875rem; color: var(--accent); margin: 0 0 .75rem; }
+  .experience .experience-company { color: var(--ink); font-weight: 650; margin: .75rem 0 0; }
+  .experience-company span { color: var(--muted); font-weight: 400; }
+  .experience-highlights { padding-left: 1.25rem; margin: 1rem 0 1.5rem; color: var(--muted); line-height: 1.55; }
+  .experience-highlights li + li { margin-top: .5rem; }
+  .experience article > a { margin-top: 1rem; }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .875rem; }
   @media (max-width: 700px) {
     .tab { padding-inline: clamp(.45rem, 2.5vw, 1.3rem); gap: .35rem; font-size: .875rem; }
@@ -266,6 +318,11 @@ const projects = [
     .portrait { width: min(100% - .75rem, 23rem); justify-self: center; }
     .panels { min-height: 0; }
     h1 { font-size: clamp(3rem, 11vw, 4.5rem); }
+  }
+  @media (max-width: 500px) {
+    .tabs { grid-template-columns: repeat(2, 1fr); width: 100%; border-radius: 1.5rem; }
+    .tabs::before { display: none; }
+    .tab[aria-selected="true"] { background: var(--ink); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }

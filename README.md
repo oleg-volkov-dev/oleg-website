@@ -3,11 +3,17 @@
 An Astro portfolio for oleg-volkov.com. Edit the homepage and project list in
 `src/pages/index.astro`.
 
-The homepage has Overview, Projects, and Education tabs, with direct links at
-`#overview`, `#projects`, and `#education`. Add your degree and certifications to
+The homepage has Overview, Projects, Education, and Experience tabs, with direct links at
+`#overview`, `#projects`, `#education`, and `#experience`. Add your degree and certifications to
 the `degrees` and `certifications` arrays near the top of `src/pages/index.astro`.
 Each entry has a `title` and `institution`, with optional `period` and `url` fields
 for dates and a credential link or PDF. Empty lists show “details coming soon.”
+
+Add roles to the `workExperience` array in the same file, most recent first.
+Each entry has `role`, `company`, and `period` fields, with optional `location`,
+`description`, `highlights` (a list of bullet points), and `url` (the employer’s
+website). The Experience tab shows a placeholder until roles are added.
+
 To add your photo, put it in `public/portrait.jpg` and set
 `portrait` to `"/portrait.jpg"` near the top of `src/pages/index.astro`.
 
