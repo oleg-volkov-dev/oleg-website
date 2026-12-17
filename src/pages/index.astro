@@ -2,6 +2,19 @@
 const github = "https://github.com/oleg-volkov-dev";
 // Add your photo to public/portrait.jpg, then set this to "/portrait.jpg".
 const portrait: string | null = null;
+type Credential = {
+  title: string;
+  institution: string;
+  period?: string;
+  url?: string;
+};
+// Add degree and certification details here. The URL can link to a credential or PDF.
+const degrees: Credential[] = [];
+const certifications: Credential[] = [];
+const educationGroups = [
+  { title: "University degree", entries: degrees, empty: "Degree details coming soon." },
+  { title: "Certifications", entries: certifications, empty: "Certification details coming soon." },
+];
 const projects = [
   {
     name: "DriftWatch",
@@ -36,6 +49,7 @@ const projects = [
       <nav class="tabs" aria-label="Portfolio sections">
         <a id="tab-overview" class="tab" href="#overview">Overview</a>
         <a id="tab-projects" class="tab" href="#projects">Projects <span class="tab-count">{projects.length}</span></a>
+        <a id="tab-education" class="tab" href="#education">Education</a>
       </nav>
       <div class="panels">
       <section id="overview" class="panel intro" aria-labelledby="headline">
@@ -74,6 +88,32 @@ const projects = [
               <p>{project.description}</p>
               <p class="tools">{project.tools}</p>
               <a href={github + "/" + project.repo} aria-label={"View " + project.name + " on GitHub"}>View repository</a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="education" class="panel education" aria-labelledby="education-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Education &amp; credentials</p>
+          <h2 id="education-heading">Always <em>learning.</em></h2>
+          <p class="summary">My university education and professional certifications.</p>
+        </div>
+        <div class="cards">
+          {educationGroups.map(group => (
+            <article>
+              <h3>{group.title}</h3>
+              {group.entries.length > 0 ? (
+                <ul class="credentials">
+                  {group.entries.map(credential => (
+                    <li>
+                      {credential.period && <p class="credential-period">{credential.period}</p>}
+                      <h4>{credential.title}</h4>
+                      <p>{credential.institution}</p>
+                      {credential.url && <a href={credential.url} aria-label={"View credential for " + credential.title}>View credential</a>}
+                    </li>
+                  ))}
+                </ul>
+              ) : <p>{group.empty}</p>}
             </article>
           ))}
         </div>
@@ -120,10 +160,12 @@ const projects = [
   }
 
   function syncHash(animate = true) {
-    selectTab(window.location.hash === "#projects" ? 1 : 0, animate);
+    const index = panels.findIndex(panel => "#" + panel.id === window.location.hash);
+    selectTab(index === -1 ? 0 : index, animate);
   }
 
-  document.querySelectorAll<HTMLAnchorElement>('a[href="#overview"], a[href="#projects"]').forEach(link => {
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(link => {
+    if (!panels.some(panel => "#" + panel.id === link.getAttribute("href"))) return;
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -171,10 +213,11 @@ const projects = [
   .wordmark { color: var(--ink); font-weight: 750; text-decoration: none; }
   .wordmark span { display: block; font-size: .875rem; color: var(--muted); font-weight: 400; margin-top: .3rem; }
   .github-link { font-size: .94rem; }
-  .tabs { display: grid; grid-template-columns: repeat(2, 1fr); position: relative; isolation: isolate; width: fit-content; margin-top: 2rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; gap: .25rem; }
-  .tabs::before { content: ""; position: absolute; z-index: -1; inset: .3rem auto .3rem .3rem; width: calc((100% - .85rem) / 2); background: var(--ink); border-radius: 999px; opacity: 0; transition: transform 380ms cubic-bezier(.22, 1, .36, 1); }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; isolation: isolate; width: fit-content; max-width: 100%; margin-top: 2rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; gap: .25rem; }
+  .tabs::before { content: ""; position: absolute; z-index: -1; inset: .3rem auto .3rem .3rem; width: calc((100% - 1.1rem) / 3); background: var(--ink); border-radius: 999px; opacity: 0; transition: transform 380ms cubic-bezier(.22, 1, .36, 1); }
   .tabs[data-active]::before { opacity: 1; }
   .tabs[data-active="1"]::before { transform: translateX(calc(100% + .25rem)); }
+  .tabs[data-active="2"]::before { transform: translateX(calc(200% + .5rem)); }
   .tab { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 1.3rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 550; transition: color 200ms; }
   .tab[aria-selected="true"] { color: #fcfcf6; }
   .tab-count { font-size: .75rem; opacity: .75; }
@@ -202,7 +245,7 @@ const projects = [
   .portrait-note { position: absolute; bottom: 1.5rem; font-size: .875rem; color: var(--muted); }
   figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1rem .3rem .3rem; font-size: .875rem; color: var(--muted); }
   figcaption span:first-child { color: var(--ink); }
-  .projects-heading { margin-bottom: 2.5rem; }
+  .projects-heading, .section-heading { margin-bottom: 2.5rem; }
   h2 { font-size: clamp(2.8rem, 5vw, 4rem); letter-spacing: -.04em; line-height: 1.1; margin: 0 0 1rem; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
   article { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-top: 3px solid var(--accent); background: #fcfcf6; transition: transform 220ms, box-shadow 220ms; }
@@ -211,8 +254,14 @@ const projects = [
   h3 { font-size: 2rem; margin: 0; }
   article p { line-height: 1.55; color: var(--muted); }
   .question { color: var(--ink); font-weight: 650; }
+  .credentials { list-style: none; padding: 0; margin: 1.5rem 0 0; width: 100%; }
+  .credentials li + li { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
+  .credentials h4 { font-size: 1.1rem; line-height: 1.4; margin: 0; }
+  .credentials p { margin: .5rem 0 1rem; }
+  .credentials .credential-period { font-size: .875rem; color: var(--accent); margin: 0 0 .5rem; }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .875rem; }
   @media (max-width: 700px) {
+    .tab { padding-inline: clamp(.45rem, 2.5vw, 1.3rem); gap: .35rem; font-size: .875rem; }
     .intro { grid-template-columns: 1fr; gap: 3rem; }
     .portrait { width: min(100% - .75rem, 23rem); justify-self: center; }
     .panels { min-height: 0; }
