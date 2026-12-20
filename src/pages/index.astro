@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../../images/Profile.webp";
+
 const github = "https://github.com/oleg-volkov-dev";
 // Public contact details. Keep phone numbers out of the portfolio.
 const contact: { email: string; linkedin: string } = {
@@ -13,8 +16,6 @@ const sections = [
   { id: "education", label: "Education", short: "Study" },
   { id: "contact", label: "Contact", short: "Contact" },
 ];
-// Add your photo to public/portrait.jpg, then set this to "/portrait.jpg".
-const portrait: string | null = null;
 type Credential = {
   title: string;
   institution: string;
@@ -171,15 +172,19 @@ const projects = [
             <li>GPU infrastructure</li><li>ML pipelines</li><li>Production tooling</li>
           </ul>
         </div>
-        <figure class:list={["portrait", { "portrait-placeholder": !portrait }]}>
-          {portrait ? (
-            <img src={portrait} alt="Oleg Volkov" width="640" height="800" />
-          ) : (
-            <div class="portrait-art" role="img" aria-label="Placeholder for Oleg’s portrait">
-              <span class="portrait-monogram" aria-hidden="true">ov.</span>
-              <span class="portrait-note">Portrait coming soon</span>
-            </div>
-          )}
+        <figure class="portrait">
+          <Image
+            src={portrait}
+            alt="Oleg Volkov"
+            width={640}
+            height={800}
+            widths={[320, 640, 960]}
+            sizes="(max-width: 500px) calc(100vw - 148px), (max-width: 760px) 344px, (max-width: 1100px) 38vw, 440px"
+            fit="cover"
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+          />
           <figcaption><span>Oleg Volkov</span><span>Haifa, Israel</span></figcaption>
         </figure>
       </section>
@@ -347,9 +352,9 @@ const projects = [
     --surface-hover: #192e46;
     --ink: #e6edf3;
     --muted: #adbfce;
-    --accent: #80cda3;
-    --accent-hover: #a1e7bd;
-    --accent-soft: #193b3b;
+    --accent: #55ad7a;
+    --accent-hover: #75c895;
+    --accent-soft: #16372b;
     --line: #2b455c;
     font-family: Inter, system-ui, sans-serif;
     background: var(--background);
@@ -391,13 +396,7 @@ const projects = [
   .focus-areas { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; list-style: none; padding: 0; margin: 2.5rem 0 0; font-size: .875rem; color: var(--muted); }
   .focus-areas li { border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
   .portrait { margin: 0; padding: .75rem; border: 1px solid var(--line); background: var(--surface); transform: rotate(2deg); }
-  .portrait img, .portrait-art { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; height: auto; }
-  .portrait-art { position: relative; display: grid; place-items: center; overflow: hidden; background: linear-gradient(145deg, var(--accent-soft), var(--surface)); }
-  .portrait-art::before, .portrait-art::after { content: ""; position: absolute; width: 110%; aspect-ratio: 1; border: 1px solid #80cda330; border-radius: 50%; }
-  .portrait-art::before { transform: translate(24%, -28%); }
-  .portrait-art::after { transform: translate(-28%, 30%); }
-  .portrait-monogram { font: italic clamp(5rem, 12vw, 10rem)/1 Georgia, serif; letter-spacing: -.09em; color: var(--accent); padding-right: .1em; }
-  .portrait-note { position: absolute; bottom: 1.5rem; font-size: .875rem; color: var(--muted); }
+  .portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; height: auto; }
   figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1rem .3rem .3rem; font-size: .875rem; color: var(--muted); }
   figcaption span:first-child { color: var(--ink); }
   .section-heading { margin-bottom: 2.5rem; }

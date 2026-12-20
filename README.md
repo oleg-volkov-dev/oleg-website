@@ -28,8 +28,9 @@ email address and full LinkedIn profile URL. Email opens a new message in the
 visitor’s mail app. Empty contact fields show a placeholder instead of a broken link.
 The portfolio omits your phone number; the source resume PDF is not included in the site.
 
-To add your photo, put it in `public/portrait.jpg` and set
-`portrait` to `"/portrait.jpg"` near the top of `src/pages/index.astro`.
+The profile photo is imported from `images/Profile.webp`. Replace that file to
+update it, or change the import near the top of `src/pages/index.astro`.
+Astro generates responsive WebP images with a centered 4:5 crop at build time.
 
 ## Run locally
 
