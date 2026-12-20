@@ -356,13 +356,16 @@ const projects = [
     --accent-hover: #75c895;
     --accent-soft: #16372b;
     --line: #2b455c;
+    --nav-width: clamp(11.5rem, 14vw, 15rem);
+    --nav-inset: clamp(.5rem, 1.5vw, 2.5rem);
+    --nav-gap: clamp(1rem, 2vw, 3rem);
     font-family: Inter, system-ui, sans-serif;
     background: var(--background);
     color: var(--ink);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { max-width: 92rem; margin: auto; padding: 0 14rem 0 clamp(1.25rem, 5vw, 5rem); }
+  body { max-width: 92rem; margin: auto; padding: 0 calc(var(--nav-width) + var(--nav-inset) + var(--nav-gap)) 0 clamp(1.25rem, 5vw, 5rem); }
   header { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
   a { color: var(--accent); text-underline-offset: .2em; }
   a:hover { color: var(--accent-hover); }
@@ -373,13 +376,13 @@ const projects = [
   .wordmark { color: var(--ink); font-weight: 750; text-decoration: none; }
   .wordmark span { display: block; font-size: .875rem; color: var(--muted); font-weight: 400; margin-top: .3rem; }
   .github-link { font-size: .94rem; }
-  .section-nav { position: fixed; z-index: 10; right: max(1.5rem, calc((100vw - 92rem) / 2 + 1.5rem)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .3rem; width: 10.5rem; max-height: calc(100svh - 2rem); overflow-y: auto; padding: .6rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: 0 8px 32px #00000029; }
-  .section-link { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .75rem .65rem; border-radius: .6rem; color: var(--muted); text-decoration: none; font-size: .875rem; transition: color 200ms, background 200ms; }
+  .section-nav { position: fixed; z-index: 10; right: var(--nav-inset); top: 0; display: flex; flex-direction: column; gap: .5rem; width: var(--nav-width); max-height: calc(100svh - .5rem); overflow-y: auto; padding: .75rem; border: 1px solid var(--line); border-radius: 0 0 1rem 1rem; background: var(--surface); box-shadow: 0 8px 32px #00000029; }
+  .section-link { display: flex; flex-shrink: 0; align-items: center; gap: .85rem; min-height: 56px; padding: 1rem .85rem; border-radius: .6rem; color: var(--muted); text-decoration: none; font-size: clamp(.875rem, 1.05vw, 1rem); transition: color 200ms, background 200ms; }
   .section-link:hover { background: var(--surface-hover); }
   .section-link[aria-current="location"] { color: var(--background); background: var(--accent); }
   .section-link:focus-visible { outline-offset: -3px; outline-color: var(--accent); }
   .section-link[aria-current="location"]:focus-visible { outline-color: var(--background); }
-  .section-number { font-size: .7rem; font-variant-numeric: tabular-nums; }
+  .section-number { font-size: .8rem; font-variant-numeric: tabular-nums; }
   .section-short-label { display: none; }
   .panel { padding: clamp(4rem, 8vw, 7rem) 0; scroll-margin-top: 1.5rem; }
   .panel + .panel { border-top: 1px solid var(--line); }
@@ -436,10 +439,11 @@ const projects = [
   .contact-github { align-self: flex-start; margin-top: 2rem; font-size: .9rem; line-height: 1.5; }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .875rem; }
   @media (max-width: 1100px) {
-    body { padding-right: 7rem; }
-    .section-nav { right: 1rem; width: 4.5rem; padding: .35rem; gap: .25rem; }
+    :root { --nav-width: 4.5rem; --nav-inset: clamp(.5rem, 1.5vw, 1rem); --nav-gap: clamp(.75rem, 1.5vw, 1rem); }
+    .section-nav { padding: .35rem; gap: .25rem; }
     .section-label { display: none; }
     .section-link { flex-direction: column; justify-content: center; gap: .25rem; min-height: 50px; padding: .5rem .1rem; }
+    .section-number { font-size: .7rem; }
     .section-short-label { display: inline; font-size: .65rem; }
   }
   @media (max-width: 760px) {
@@ -448,10 +452,10 @@ const projects = [
     h1 { font-size: clamp(3rem, 11vw, 4.5rem); }
   }
   @media (max-width: 500px) {
-    body { padding-left: 1.25rem; padding-right: 5.5rem; }
+    :root { --nav-width: 3.75rem; --nav-inset: .5rem; --nav-gap: .75rem; }
+    body { padding-left: 1.25rem; }
     header { align-items: flex-start; }
     .wordmark span { max-width: 13ch; line-height: 1.4; }
-    .section-nav { right: .5rem; width: 3.75rem; }
     h1 { font-size: clamp(2.6rem, 10vw, 4rem); }
     h2 { font-size: clamp(2.4rem, 9vw, 3rem); }
     .summary { font-size: 1rem; }
