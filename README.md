@@ -3,8 +3,13 @@
 An Astro portfolio for oleg-volkov.com. Edit the homepage and project list in
 `src/pages/index.astro`.
 
-The homepage has Overview, Projects, Education, and Experience tabs, with direct links at
-`#overview`, `#projects`, `#education`, and `#experience`. Add your degree and certifications to
+The homepage flows through Overview, Experience, Projects, Education, and Contact,
+with direct links at `#overview`, `#experience`, `#projects`, `#education`, and `#contact`.
+A fixed menu on the right highlights the section being read and provides smooth
+scrolling between sections. On smaller screens it uses compact labels. Links also
+work without JavaScript, and scrolling respects reduced-motion preferences.
+
+Add your degree and certifications to
 the `degrees` and `certifications` arrays near the top of `src/pages/index.astro`.
 Each entry has a `title` and `institution`, with optional `period` and `url` fields
 for dates and a credential link or PDF. Empty lists show “details coming soon.”
@@ -12,7 +17,11 @@ for dates and a credential link or PDF. Empty lists show “details coming soon.
 Add roles to the `workExperience` array in the same file, most recent first.
 Each entry has `role`, `company`, and `period` fields, with optional `location`,
 `description`, `highlights` (a list of bullet points), and `url` (the employer’s
-website). The Experience tab shows a placeholder until roles are added.
+website). The Experience section shows a placeholder until roles are added.
+
+Edit the `contact` object near the top of `src/pages/index.astro` to update the
+email address and full LinkedIn profile URL. Email opens a new message in the
+visitor’s mail app. Empty contact fields show a placeholder instead of a broken link.
 
 To add your photo, put it in `public/portrait.jpg` and set
 `portrait` to `"/portrait.jpg"` near the top of `src/pages/index.astro`.

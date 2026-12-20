@@ -1,5 +1,17 @@
 ---
 const github = "https://github.com/oleg-volkov-dev";
+// Add your email address and full LinkedIn profile URL to enable these links.
+const contact: { email: string; linkedin: string } = {
+  email: "oleg.volkov.mlops@gmail.com",
+  linkedin: "https://www.linkedin.com/in/oleg-volkov-ai/",
+};
+const sections = [
+  { id: "overview", label: "Overview", short: "Intro" },
+  { id: "experience", label: "Experience", short: "Work" },
+  { id: "projects", label: "Projects", short: "Projects" },
+  { id: "education", label: "Education", short: "Study" },
+  { id: "contact", label: "Contact", short: "Contact" },
+];
 // Add your photo to public/portrait.jpg, then set this to "/portrait.jpg".
 const portrait: string | null = null;
 type Credential = {
@@ -52,19 +64,24 @@ const projects = [
     <title>Oleg Volkov | ML Infrastructure Engineer</title>
   </head>
   <body>
+    <a class="skip-link" href="#overview">Skip to content</a>
     <header>
       <a class="wordmark" href="#overview">Oleg Volkov<span>ML infrastructure engineer</span></a>
       <a class="github-link" href={github}>GitHub</a>
     </header>
     <main>
-      <nav class="tabs" aria-label="Portfolio sections">
-        <a id="tab-overview" class="tab" href="#overview">Overview</a>
-        <a id="tab-projects" class="tab" href="#projects">Projects <span class="tab-count">{projects.length}</span></a>
-        <a id="tab-education" class="tab" href="#education">Education</a>
-        <a id="tab-experience" class="tab" href="#experience">Experience</a>
+      <nav class="section-nav" aria-label="Portfolio sections">
+        <span class="nav-caption" aria-hidden="true">On this page</span>
+        {sections.map((section, index) => (
+          <a class="section-link" href={"#" + section.id} aria-label={section.label} aria-current={index === 0 ? "location" : undefined}>
+            <span class="section-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <span class="section-label" aria-hidden="true">{section.label}</span>
+            <span class="section-short-label" aria-hidden="true">{section.short}</span>
+          </a>
+        ))}
       </nav>
       <div class="panels">
-      <section id="overview" class="panel intro" aria-labelledby="headline">
+      <section id="overview" class="panel intro" aria-labelledby="headline" tabindex="-1">
         <div class="intro-copy">
           <p class="eyebrow">A little about me · Haifa, Israel</p>
           <h1 id="headline">Hi, I’m Oleg<span class="accent">.</span><br />I build for <em>ML.</em></h1>
@@ -86,51 +103,7 @@ const projects = [
           <figcaption><span>Oleg Volkov</span><span>Haifa, Israel</span></figcaption>
         </figure>
       </section>
-      <section id="projects" class="panel projects" aria-labelledby="project-heading">
-        <div class="projects-heading">
-          <p class="eyebrow">From training to production</p>
-          <h2 id="project-heading">Selected <em>projects.</em></h2>
-          <p class="summary">A closer look at the systems I build, the questions behind them, and the code that makes them work.</p>
-        </div>
-        <div class="cards">
-          {projects.map(project => (
-            <article>
-              <h3>{project.name}</h3>
-              <p class="question">{project.question}</p>
-              <p>{project.description}</p>
-              <p class="tools">{project.tools}</p>
-              <a href={github + "/" + project.repo} aria-label={"View " + project.name + " on GitHub"}>View repository</a>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section id="education" class="panel education" aria-labelledby="education-heading">
-        <div class="section-heading">
-          <p class="eyebrow">Education &amp; credentials</p>
-          <h2 id="education-heading">Always <em>learning.</em></h2>
-          <p class="summary">My university education and professional certifications.</p>
-        </div>
-        <div class="cards">
-          {educationGroups.map(group => (
-            <article>
-              <h3>{group.title}</h3>
-              {group.entries.length > 0 ? (
-                <ul class="credentials">
-                  {group.entries.map(credential => (
-                    <li>
-                      {credential.period && <p class="credential-period">{credential.period}</p>}
-                      <h4>{credential.title}</h4>
-                      <p>{credential.institution}</p>
-                      {credential.url && <a href={credential.url} aria-label={"View credential for " + credential.title}>View credential</a>}
-                    </li>
-                  ))}
-                </ul>
-              ) : <p>{group.empty}</p>}
-            </article>
-          ))}
-        </div>
-      </section>
-      <section id="experience" class="panel experience" aria-labelledby="experience-heading">
+      <section id="experience" class="panel experience" aria-labelledby="experience-heading" tabindex="-1">
         <div class="section-heading">
           <p class="eyebrow">Professional background</p>
           <h2 id="experience-heading">Work <em>experience.</em></h2>
@@ -162,80 +135,120 @@ const projects = [
           </article>
         )}
       </section>
+      <section id="projects" class="panel projects" aria-labelledby="project-heading" tabindex="-1">
+        <div class="projects-heading">
+          <p class="eyebrow">From training to production</p>
+          <h2 id="project-heading">Selected <em>projects.</em></h2>
+          <p class="summary">A closer look at the systems I build, the questions behind them, and the code that makes them work.</p>
+        </div>
+        <div class="cards">
+          {projects.map(project => (
+            <article>
+              <h3>{project.name}</h3>
+              <p class="question">{project.question}</p>
+              <p>{project.description}</p>
+              <p class="tools">{project.tools}</p>
+              <a href={github + "/" + project.repo} aria-label={"View " + project.name + " on GitHub"}>View repository</a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="education" class="panel education" aria-labelledby="education-heading" tabindex="-1">
+        <div class="section-heading">
+          <p class="eyebrow">Education &amp; credentials</p>
+          <h2 id="education-heading">Always <em>learning.</em></h2>
+          <p class="summary">My university education and professional certifications.</p>
+        </div>
+        <div class="cards">
+          {educationGroups.map(group => (
+            <article>
+              <h3>{group.title}</h3>
+              {group.entries.length > 0 ? (
+                <ul class="credentials">
+                  {group.entries.map(credential => (
+                    <li>
+                      {credential.period && <p class="credential-period">{credential.period}</p>}
+                      <h4>{credential.title}</h4>
+                      <p>{credential.institution}</p>
+                      {credential.url && <a href={credential.url} aria-label={"View credential for " + credential.title}>View credential</a>}
+                    </li>
+                  ))}
+                </ul>
+              ) : <p>{group.empty}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="contact" class="panel contact" aria-labelledby="contact-heading" tabindex="-1">
+        <div class="section-heading">
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="contact-heading">Let’s <em>connect.</em></h2>
+          <p class="summary">Have a role, a project, or an interesting ML problem in mind? I’d love to hear from you.</p>
+        </div>
+        <div class="contact-links">
+          {contact.email ? (
+            <a class="contact-card" href={"mailto:" + contact.email}>
+              <span class="contact-label">Email <span aria-hidden="true">↗</span></span>
+              <span class="contact-detail">{contact.email}</span>
+            </a>
+          ) : (
+            <div class="contact-card">
+              <span class="contact-label">Email</span>
+              <span class="contact-detail">Email address coming soon.</span>
+            </div>
+          )}
+          {contact.linkedin ? (
+            <a class="contact-card" href={contact.linkedin}>
+              <span class="contact-label">LinkedIn <span aria-hidden="true">↗</span></span>
+              <span class="contact-detail">Connect with me on LinkedIn</span>
+            </a>
+          ) : (
+            <div class="contact-card">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-detail">Profile link coming soon.</span>
+            </div>
+          )}
+        </div>
+        <a class="contact-github" href={github}>You can also find my work on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
       </div>
     </main>
     <footer><span>Oleg Volkov</span><span>Training. Deployment. Everything in between.</span></footer>
   </body>
 </html>
 <script>
-  const tablist = document.querySelector<HTMLElement>(".tabs")!;
-  const tabs = [...tablist.querySelectorAll<HTMLAnchorElement>(".tab")];
+  const navigation = document.querySelector<HTMLElement>(".section-nav")!;
+  const links = [...navigation.querySelectorAll<HTMLAnchorElement>(".section-link")];
   const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let selected = -1;
+  let framePending = false;
 
-  tablist.setAttribute("role", "tablist");
-  tabs.forEach((tab, index) => {
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", panels[index].id);
-    panels[index].setAttribute("role", "tabpanel");
-    panels[index].setAttribute("aria-labelledby", tab.id);
-    panels[index].tabIndex = 0;
-  });
-
-  function selectTab(index: number, animate = true) {
-    if (index === selected) return;
-    const previous = selected;
-    selected = index;
-    tablist.dataset.active = String(index);
-    // Finish any in-flight transition before handling rapid tab changes.
-    panels.forEach((panel, panelIndex) => {
-      panel.getAnimations().forEach(animation => animation.cancel());
-      panel.hidden = panelIndex !== index;
-      tabs[panelIndex].setAttribute("aria-selected", String(panelIndex === index));
-      tabs[panelIndex].tabIndex = panelIndex === index ? 0 : -1;
-    });
-    if (animate && previous !== -1 && !reducedMotion.matches) {
-      panels[index].animate([
-        { opacity: 0, transform: `translateY(12px) translateX(${index > previous ? 18 : -18}px)` },
-        { opacity: 1, transform: "translateY(0) translateX(0)" },
-      ], { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  function updateCurrentSection() {
+    // Track the reading position while keeping native anchor links and history.
+    let current = panels[0];
+    for (const panel of panels) {
+      if (panel.getBoundingClientRect().top <= window.innerHeight * 0.3) current = panel;
     }
+    if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) {
+      current = panels[panels.length - 1];
+    }
+    for (const link of links) {
+      if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+    framePending = false;
   }
 
-  function syncHash(animate = true) {
-    const index = panels.findIndex(panel => "#" + panel.id === window.location.hash);
-    selectTab(index === -1 ? 0 : index, animate);
+  function scheduleUpdate() {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(updateCurrentSection);
   }
 
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(link => {
-    if (!panels.some(panel => "#" + panel.id === link.getAttribute("href"))) return;
-    link.addEventListener("click", event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const hash = link.getAttribute("href")!;
-      if (window.location.hash !== hash) history.pushState(null, "", hash);
-      syncHash();
-      // A link inside the outgoing panel must not leave focus on hidden content.
-      if (!tablist.contains(link)) tabs[selected].focus({ preventScroll: true });
-    });
-  });
-
-  tablist.addEventListener("keydown", event => {
-    let next = selected;
-    if (event.key === "ArrowRight") next = (selected + 1) % tabs.length;
-    else if (event.key === "ArrowLeft") next = (selected + tabs.length - 1) % tabs.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = tabs.length - 1;
-    else return;
-    event.preventDefault();
-    tabs[next].click();
-    tabs[next].focus({ preventScroll: true });
-  });
-
-  window.addEventListener("popstate", () => syncHash());
-  window.addEventListener("hashchange", () => syncHash());
-  syncHash(false);
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("pageshow", scheduleUpdate);
+  new ResizeObserver(scheduleUpdate).observe(document.querySelector("main")!);
+  updateCurrentSection();
 </script>
 <style>
   :root {
@@ -249,26 +262,30 @@ const projects = [
     color: var(--ink);
   }
   * { box-sizing: border-box; }
-  body { max-width: 80rem; margin: auto; padding: 0 clamp(1.25rem, 6vw, 5rem); }
+  html { scroll-behavior: smooth; }
+  body { max-width: 92rem; margin: auto; padding: 0 14rem 0 clamp(1.25rem, 5vw, 5rem); }
   header { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
   a { color: var(--accent); text-underline-offset: .2em; }
   a:hover { color: #132f22; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 20; padding: .75rem 1rem; background: #fcfcf6; transform: translateY(-200%); }
+  .skip-link:focus { transform: translateY(0); }
   .wordmark { color: var(--ink); font-weight: 750; text-decoration: none; }
   .wordmark span { display: block; font-size: .875rem; color: var(--muted); font-weight: 400; margin-top: .3rem; }
   .github-link { font-size: .94rem; }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; isolation: isolate; width: fit-content; max-width: 100%; margin-top: 2rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; gap: .25rem; }
-  .tabs::before { content: ""; position: absolute; z-index: -1; inset: .3rem auto .3rem .3rem; width: calc((100% - 1.35rem) / 4); background: var(--ink); border-radius: 999px; opacity: 0; transition: transform 380ms cubic-bezier(.22, 1, .36, 1); }
-  .tabs[data-active]::before { opacity: 1; }
-  .tabs[data-active="1"]::before { transform: translateX(calc(100% + .25rem)); }
-  .tabs[data-active="2"]::before { transform: translateX(calc(200% + .5rem)); }
-  .tabs[data-active="3"]::before { transform: translateX(calc(300% + .75rem)); }
-  .tab { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 1.3rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 550; transition: color 200ms; }
-  .tab[aria-selected="true"] { color: #fcfcf6; }
-  .tab-count { font-size: .75rem; opacity: .75; }
-  .panels { min-height: 39rem; }
-  .panel { padding: clamp(2.5rem, 5vw, 4.5rem) 0; }
-  .panel[hidden] { display: none; }
+  .section-nav { position: fixed; z-index: 10; right: max(1.5rem, calc((100vw - 92rem) / 2 + 1.5rem)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .3rem; width: 10.5rem; max-height: calc(100svh - 2rem); overflow-y: auto; padding: .6rem; border: 1px solid var(--line); border-radius: 1rem; background: #fcfcf6; box-shadow: 0 8px 32px #192d2808; }
+  .nav-caption { padding: .6rem .65rem; color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
+  .section-link { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .75rem .65rem; border-radius: .6rem; color: var(--muted); text-decoration: none; font-size: .875rem; transition: color 200ms, background 200ms; }
+  .section-link:hover { background: #e9eee4; }
+  .section-link[aria-current="location"] { color: #fcfcf6; background: var(--ink); }
+  .section-link:focus-visible { outline-offset: -3px; outline-color: var(--accent); }
+  .section-link[aria-current="location"]:focus-visible { outline-color: #fcfcf6; }
+  .section-number { font-size: .7rem; font-variant-numeric: tabular-nums; opacity: .7; }
+  .section-short-label { display: none; }
+  .panel { padding: clamp(4rem, 8vw, 7rem) 0; scroll-margin-top: 1.5rem; }
+  .panel + .panel { border-top: 1px solid var(--line); }
+  .panel:focus { outline: none; }
+  .panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
   .intro { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
   .eyebrow, .tools { font-size: .88rem; color: var(--accent); }
   .eyebrow { margin: 0 0 1.5rem; }
@@ -311,20 +328,38 @@ const projects = [
   .experience-highlights { padding-left: 1.25rem; margin: 1rem 0 1.5rem; color: var(--muted); line-height: 1.55; }
   .experience-highlights li + li { margin-top: .5rem; }
   .experience article > a { margin-top: 1rem; }
+  .contact { min-height: 75svh; display: flex; flex-direction: column; justify-content: center; }
+  .contact-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+  .contact-card { display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .3rem; background: #e9eee4; color: var(--ink); text-decoration: none; transition: background 200ms, border-color 200ms; }
+  a.contact-card:hover { background: #dce5d9; border-color: var(--accent); }
+  .contact-label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font: 500 2rem/1.2 Georgia, serif; }
+  .contact-label > span { font: 1.5rem/1 system-ui, sans-serif; color: var(--accent); }
+  .contact-detail { color: var(--muted); font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .contact-github { align-self: flex-start; margin-top: 2rem; font-size: .9rem; line-height: 1.5; }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: .875rem; }
-  @media (max-width: 700px) {
-    .tab { padding-inline: clamp(.45rem, 2.5vw, 1.3rem); gap: .35rem; font-size: .875rem; }
+  @media (max-width: 1100px) {
+    body { padding-right: 7rem; }
+    .section-nav { right: 1rem; width: 4.5rem; padding: .35rem; gap: .25rem; }
+    .nav-caption, .section-label { display: none; }
+    .section-link { flex-direction: column; justify-content: center; gap: .25rem; min-height: 50px; padding: .5rem .1rem; }
+    .section-short-label { display: inline; font-size: .65rem; }
+  }
+  @media (max-width: 760px) {
     .intro { grid-template-columns: 1fr; gap: 3rem; }
     .portrait { width: min(100% - .75rem, 23rem); justify-self: center; }
-    .panels { min-height: 0; }
     h1 { font-size: clamp(3rem, 11vw, 4.5rem); }
   }
   @media (max-width: 500px) {
-    .tabs { grid-template-columns: repeat(2, 1fr); width: 100%; border-radius: 1.5rem; }
-    .tabs::before { display: none; }
-    .tab[aria-selected="true"] { background: var(--ink); }
+    body { padding-left: 1.25rem; padding-right: 5.5rem; }
+    header { align-items: flex-start; }
+    .wordmark span { max-width: 13ch; line-height: 1.4; }
+    .section-nav { right: .5rem; width: 3.75rem; }
+    h1 { font-size: clamp(2.6rem, 10vw, 4rem); }
+    h2 { font-size: clamp(2.4rem, 9vw, 3rem); }
+    .summary { font-size: 1rem; }
   }
   @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
     article:hover, .project-link:hover { transform: none; }
   }
