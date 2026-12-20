@@ -3,25 +3,30 @@
 An Astro portfolio for oleg-volkov.com. Edit the homepage and project list in
 `src/pages/index.astro`.
 
-The homepage flows through Overview, Experience, Projects, Education, and Contact,
-with direct links at `#overview`, `#experience`, `#projects`, `#education`, and `#contact`.
+The homepage flows through Overview, Experience, Projects, Skills, Education, and Contact,
+with direct links at `#overview`, `#experience`, `#projects`, `#skills`, `#education`, and `#contact`.
 A fixed menu on the right highlights the section being read and provides smooth
 scrolling between sections. On smaller screens it uses compact labels. Links also
 work without JavaScript, and scrolling respects reduced-motion preferences.
 
-Add your degree and certifications to
+Update your degree and certifications in
 the `degrees` and `certifications` arrays near the top of `src/pages/index.astro`.
 Each entry has a `title` and `institution`, with optional `period` and `url` fields
 for dates and a credential link or PDF. Empty lists show “details coming soon.”
 
-Add roles to the `workExperience` array in the same file, most recent first.
+Update roles in the `workExperience` array in the same file, most recent first.
 Each entry has `role`, `company`, and `period` fields, with optional `location`,
 `description`, `highlights` (a list of bullet points), and `url` (the employer’s
 website). The Experience section shows a placeholder until roles are added.
 
+The resume content includes the three MiCROTEC roles, University of Oregon degree,
+and credentials. Edit `skillGroups` for technical skills and `languages` for spoken
+languages. Keep hands-on exposure qualifiers with the relevant skills.
+
 Edit the `contact` object near the top of `src/pages/index.astro` to update the
 email address and full LinkedIn profile URL. Email opens a new message in the
 visitor’s mail app. Empty contact fields show a placeholder instead of a broken link.
+The portfolio omits your phone number; the source resume PDF is not included in the site.
 
 To add your photo, put it in `public/portrait.jpg` and set
 `portrait` to `"/portrait.jpg"` near the top of `src/pages/index.astro`.

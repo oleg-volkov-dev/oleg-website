@@ -1,6 +1,6 @@
 ---
 const github = "https://github.com/oleg-volkov-dev";
-// Add your email address and full LinkedIn profile URL to enable these links.
+// Public contact details. Keep phone numbers out of the portfolio.
 const contact: { email: string; linkedin: string } = {
   email: "oleg.volkov.mlops@gmail.com",
   linkedin: "https://www.linkedin.com/in/oleg-volkov-ai/",
@@ -9,6 +9,7 @@ const sections = [
   { id: "overview", label: "Overview", short: "Intro" },
   { id: "experience", label: "Experience", short: "Work" },
   { id: "projects", label: "Projects", short: "Projects" },
+  { id: "skills", label: "Skills", short: "Skills" },
   { id: "education", label: "Education", short: "Study" },
   { id: "contact", label: "Contact", short: "Contact" },
 ];
@@ -20,9 +21,25 @@ type Credential = {
   period?: string;
   url?: string;
 };
-// Add degree and certification details here. The URL can link to a credential or PDF.
-const degrees: Credential[] = [];
-const certifications: Credential[] = [];
+// Credential URLs can link to a public credential page when available.
+const degrees: Credential[] = [
+  {
+    title: "B.S. Computer Science and Mathematics",
+    institution: "University of Oregon · Eugene, OR, USA",
+    period: "2018 – 2022",
+  },
+];
+const certifications: Credential[] = [
+  {
+    title: "Certified Kubernetes Administrator (CKA)",
+    institution: "The Linux Foundation",
+    period: "Dec 2026",
+  },
+  {
+    title: "DeepLearning.AI TensorFlow Developer Specialization",
+    institution: "Coursera",
+  },
+];
 const educationGroups = [
   { title: "University degree", entries: degrees, empty: "Degree details coming soon." },
   { title: "Certifications", entries: certifications, empty: "Certification details coming soon." },
@@ -36,8 +53,73 @@ type WorkExperience = {
   highlights?: string[];
   url?: string;
 };
-// Add roles here, most recent first. The URL can link to the employer.
-const workExperience: WorkExperience[] = [];
+// Roles are listed most recent first, with dates from the resume.
+const workExperience: WorkExperience[] = [
+  {
+    role: "AI DevOps Engineer (MLOps)",
+    company: "MiCROTEC Inc",
+    period: "Aug 2023 – May 2026",
+    location: "Corvallis, OR, USA",
+    description: "Owned on-premises AI infrastructure and production tooling for an ML engineering team working on computer-vision systems.",
+    highlights: [
+      "Managed 10+ GPU compute nodes, Linux and Windows environments, Jenkins servers, JFrog artifact storage, databases, and NAS; documented architecture and runbooks in BookStack.",
+      "Built Jenkins, Azure DevOps, and Valohai workflows for ML training, testing, data processing, inference, containerized execution, artifact management, and production integration.",
+      "Automated GPU monitoring and remediation with Prometheus, Grafana, Ansible, and Jenkins, isolating unhealthy training nodes and returning recovered machines to service.",
+      "Developed ML backend components for high-resolution wood-board imagery, including data import, image extraction, and inference for defect classification and segmentation; owned Docker environments and platform integration.",
+      "Evaluated Weights & Biases, ClearML, and Valohai; contributed to Valohai adoption and integration, and deployed and maintained MLflow for experiment tracking.",
+      "Built Python, Bash, and Groovy automation for data movement, storage, training orchestration, database updates, and ML experiments, including parameterized and hyperparameter-search workflows.",
+      "Built a Streamlit tool for navigating and visualizing S3-backed ML datasets used by Valohai workflows; maintained C# MVC/Telerik tooling and MySQL/SQL Server integrations.",
+    ],
+  },
+  {
+    role: "Artificial Intelligence Intern",
+    company: "MiCROTEC Inc",
+    period: "May 2023 – Aug 2023",
+    location: "Corvallis, OR, USA",
+    highlights: [
+      "Developed and improved Python components for computer-vision workflows while supporting ML training infrastructure, Docker environments, Jenkins pipelines, image extraction, and internal automation.",
+      "Worked directly with ML engineers on testing, debugging, data processing, and production integration of AI components.",
+    ],
+  },
+  {
+    role: "Software Developer",
+    company: "MiCROTEC Inc",
+    period: "Jun 2022 – Sep 2022",
+    location: "Corvallis, OR, USA",
+    highlights: [
+      "Refactored core AI modules for testability and maintainability and built a reusable testing framework for ML engineers.",
+      "Developed unit tests achieving 95–100% coverage across multiple areas of the AI codebase and improved automated test workflows in Azure DevOps.",
+    ],
+  },
+];
+const skillGroups = [
+  {
+    title: "Programming",
+    items: ["Python", "C#", "Groovy", "SQL", "Bash", "Java", "JavaScript"],
+  },
+  {
+    title: "ML & MLOps",
+    items: ["PyTorch", "TensorFlow", "MLflow", "Valohai", "Weights & Biases", "DVC", "Optuna", "Model training & inference", "Experiment tracking"],
+  },
+  {
+    title: "Computer vision",
+    items: ["Image classification", "Image segmentation", "High-resolution image processing", "Image extraction & preprocessing", "Inference pipelines"],
+  },
+  {
+    title: "DevOps & platform",
+    items: ["Docker", "Kubernetes", "Helm", "Jenkins", "Azure DevOps", "Git", "JFrog Artifactory", "Ansible", "Prometheus", "Grafana", "Linux", "Windows Server", "NVIDIA GPU / CUDA", "Slurm (hands-on exposure)"],
+  },
+  {
+    title: "Data & storage",
+    items: ["MySQL", "SQL Server", "Redis", "S3-compatible object storage", "NAS"],
+  },
+  {
+    title: "Cloud & infrastructure as code",
+    note: "Hands-on exposure",
+    items: ["Google Cloud Platform: App Engine, Datastore", "Azure", "Terraform"],
+  },
+];
+const languages = ["English", "Russian"];
 const projects = [
   {
     name: "DriftWatch",
@@ -60,13 +142,13 @@ const projects = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Oleg Volkov’s engineering portfolio. GPU training, ML infrastructure, model monitoring, and deployment." />
-    <title>Oleg Volkov | ML Infrastructure Engineer</title>
+    <meta name="description" content="Oleg Volkov, MLOps / AI Infrastructure Engineer. Experience in GPU infrastructure, CI/CD, automation, observability, and production computer-vision workflows." />
+    <title>Oleg Volkov | MLOps / AI Infrastructure Engineer</title>
   </head>
   <body>
     <a class="skip-link" href="#overview">Skip to content</a>
     <header>
-      <a class="wordmark" href="#overview">Oleg Volkov<span>ML infrastructure engineer</span></a>
+      <a class="wordmark" href="#overview">Oleg Volkov<span>MLOps / AI infrastructure engineer</span></a>
       <a class="github-link" href={github}>GitHub</a>
     </header>
     <main>
@@ -85,10 +167,10 @@ const projects = [
         <div class="intro-copy">
           <p class="eyebrow">A little about me · Haifa, Israel</p>
           <h1 id="headline">Hi, I’m Oleg<span class="accent">.</span><br />I build for <em>ML.</em></h1>
-          <p class="summary">I build systems for training and shipping ML models. My work spans GPU training pipelines, model deployment, and the checks that tell us when a release is ready.</p>
+          <p class="summary">I’m an MLOps / AI infrastructure engineer with 3+ years of experience building and operating the systems ML teams rely on. My work spans GPU compute, CI/CD, automation, observability, and production computer-vision workflows, with a strong foundation in Python.</p>
           <a class="project-link" href="#projects">Explore my projects</a>
           <ul class="focus-areas" aria-label="Areas of focus">
-            <li>GPU training</li><li>ML infrastructure</li><li>Model deployment</li>
+            <li>GPU infrastructure</li><li>ML pipelines</li><li>Production tooling</li>
           </ul>
         </div>
         <figure class:list={["portrait", { "portrait-placeholder": !portrait }]}>
@@ -152,6 +234,25 @@ const projects = [
             </article>
           ))}
         </div>
+      </section>
+      <section id="skills" class="panel skills" aria-labelledby="skills-heading" tabindex="-1">
+        <div class="section-heading">
+          <p class="eyebrow">Across the ML lifecycle</p>
+          <h2 id="skills-heading">Technical <em>skills.</em></h2>
+          <p class="summary">The languages, frameworks, and infrastructure I work with, from model training to production operations.</p>
+        </div>
+        <div class="cards">
+          {skillGroups.map(group => (
+            <article>
+              <h3>{group.title}</h3>
+              {group.note && <p class="skill-note">{group.note}</p>}
+              <ul class="skill-list">
+                {group.items.map(skill => <li>{skill}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <p class="languages"><strong>Languages</strong> {languages.join(" · ")}</p>
       </section>
       <section id="education" class="panel education" aria-labelledby="education-heading" tabindex="-1">
         <div class="section-heading">
@@ -328,6 +429,12 @@ const projects = [
   .experience-highlights { padding-left: 1.25rem; margin: 1rem 0 1.5rem; color: var(--muted); line-height: 1.55; }
   .experience-highlights li + li { margin-top: .5rem; }
   .experience article > a { margin-top: 1rem; }
+  .skills h3 { font-size: 1.6rem; }
+  .skills .skill-note { margin: .75rem 0 0; font-size: .875rem; color: var(--accent); }
+  .skill-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .skill-list li { max-width: 100%; padding: .4rem .65rem; background: #e9eee4; border-radius: .25rem; color: var(--muted); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .languages { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 2rem 0 0; color: var(--muted); line-height: 1.5; }
+  .languages strong { color: var(--ink); }
   .contact { min-height: 75svh; display: flex; flex-direction: column; justify-content: center; }
   .contact-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
   .contact-card { display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .3rem; background: #e9eee4; color: var(--ink); text-decoration: none; transition: background 200ms, border-color 200ms; }
