@@ -153,9 +153,13 @@ const projects = [
     <header>
       <a class="wordmark" href="#overview">Oleg Volkov<span>MLOps / AI infrastructure engineer</span></a>
       <a class="github-link" href={github}>GitHub</a>
+      <button class="mobile-menu-toggle" type="button" aria-controls="section-navigation" aria-expanded="false" hidden>
+        Sections
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 4H13M3 8H13M3 12H13" /></svg>
+      </button>
     </header>
     <main>
-      <nav class="section-nav" aria-label="Portfolio sections">
+      <nav id="section-navigation" class="section-nav" aria-label="Portfolio sections">
         {sections.map((section, index) => (
           <a class="section-link" href={"#" + section.id} aria-label={section.label} aria-current={index === 0 ? "location" : undefined}>
             <span class="section-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -169,10 +173,12 @@ const projects = [
         <div class="intro-copy">
           <h1 id="headline">Hi, I’m Oleg<span class="accent">.</span></h1>
           <p class="summary">I’m an MLOps / AI infrastructure engineer with 3+ years of experience building and operating the systems ML teams rely on. My work spans GPU compute, CI/CD, automation, observability, and production computer-vision workflows, with a strong foundation in Python.</p>
-          <a class="project-link" href="#projects">Explore my projects</a>
-          <ul class="focus-areas" aria-label="Areas of focus">
-            <li>GPU infrastructure</li><li>ML pipelines</li><li>Production tooling</li>
-          </ul>
+          <div class="intro-actions">
+            <a class="project-link" href="#projects">Explore my projects</a>
+            <ul class="focus-areas" aria-label="Areas of focus">
+              <li>GPU infrastructure</li><li>ML pipelines</li><li>Production tooling</li>
+            </ul>
+          </div>
         </div>
         <figure class="portrait">
           <Image
@@ -181,7 +187,7 @@ const projects = [
             width={640}
             height={800}
             widths={[320, 640, 960]}
-            sizes="(max-width: 500px) calc(100vw - 148px), (max-width: 760px) 344px, (max-width: 1100px) 38vw, 440px"
+            sizes="(max-width: 760px) 208px, (max-width: 1100px) 38vw, 440px"
             fit="cover"
             format="webp"
             loading="eager"
@@ -196,17 +202,28 @@ const projects = [
         </div>
         {workExperience.length > 0 ? (
           <ol class="experience-list">
-            {workExperience.map(job => (
+            {workExperience.map((job, index) => (
               <li>
                 <article>
                   <p class="experience-period">{job.period}</p>
                   <h3>{job.role}</h3>
                   <p class="experience-company">{job.company}{job.location && <span> · {job.location}</span>}</p>
-                  {job.description && <p>{job.description}</p>}
-                  {job.highlights && job.highlights.length > 0 && (
-                    <ul class="experience-highlights">
-                      {job.highlights.map(highlight => <li>{highlight}</li>)}
-                    </ul>
+                  {(job.description || job.highlights?.length) && (
+                    <>
+                      <button class="job-toggle" type="button" aria-expanded="true" aria-controls={"job-details-" + index} hidden>
+                        <span class="job-show">View achievements</span>
+                        <span class="job-hide">Hide achievements</span>
+                        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6L8 10L12 6" /></svg>
+                      </button>
+                      <div class="job-details" id={"job-details-" + index}>
+                        {job.description && <p>{job.description}</p>}
+                        {job.highlights && job.highlights.length > 0 && (
+                          <ul class="experience-highlights">
+                            {job.highlights.map(highlight => <li>{highlight}</li>)}
+                          </ul>
+                        )}
+                      </div>
+                    </>
                   )}
                   {job.url && <a href={job.url} aria-label={"Visit " + job.company + " website"}>Visit company</a>}
                 </article>
@@ -316,7 +333,62 @@ const projects = [
   const navigation = document.querySelector<HTMLElement>(".section-nav")!;
   const links = [...navigation.querySelectorAll<HTMLAnchorElement>(".section-link")];
   const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
+  const mobileLayout = window.matchMedia("(max-width: 760px)");
+  const menuToggle = document.querySelector<HTMLButtonElement>(".mobile-menu-toggle")!;
+  const jobToggles = [...document.querySelectorAll<HTMLButtonElement>(".job-toggle")];
+  const expandedJobs = new Set<string>();
   let framePending = false;
+
+  function closeMenu(restoreFocus = false) {
+    navigation.dataset.open = "false";
+    menuToggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) menuToggle.focus({ preventScroll: true });
+  }
+
+  function syncJobDetails() {
+    for (const button of jobToggles) {
+      const id = button.getAttribute("aria-controls")!;
+      const expanded = !mobileLayout.matches || expandedJobs.has(id);
+      document.getElementById(id)!.hidden = !expanded;
+      button.hidden = !mobileLayout.matches;
+      button.setAttribute("aria-expanded", String(expanded));
+    }
+  }
+
+  function syncMobileLayout() {
+    navigation.dataset.mobileMenu = String(mobileLayout.matches);
+    menuToggle.hidden = !mobileLayout.matches;
+    closeMenu();
+    syncJobDetails();
+  }
+
+  menuToggle.addEventListener("click", () => {
+    const open = navigation.dataset.open !== "true";
+    navigation.dataset.open = String(open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+  });
+  navigation.addEventListener("click", event => {
+    if (mobileLayout.matches && (event.target as Element).closest("a")) closeMenu();
+  });
+  document.addEventListener("click", event => {
+    if (!navigation.contains(event.target as Node) && !menuToggle.contains(event.target as Node)) closeMenu();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mobileLayout.matches && navigation.dataset.open === "true") {
+      event.preventDefault();
+      closeMenu(true);
+    }
+  });
+  for (const button of jobToggles) {
+    button.addEventListener("click", () => {
+      const id = button.getAttribute("aria-controls")!;
+      if (expandedJobs.has(id)) expandedJobs.delete(id);
+      else expandedJobs.add(id);
+      syncJobDetails();
+    });
+  }
+  mobileLayout.addEventListener("change", syncMobileLayout);
+  syncMobileLayout();
 
   function updateCurrentSection() {
     // Track the reading position while keeping native anchor links and history.
@@ -379,6 +451,9 @@ const projects = [
   .wordmark { color: var(--ink); font-weight: 750; text-decoration: none; }
   .wordmark span { display: block; font-size: .875rem; color: var(--muted); font-weight: 400; margin-top: .3rem; }
   .github-link { font-size: .94rem; }
+  .mobile-menu-toggle, .job-toggle { display: none; }
+  .job-details { display: contents; }
+  .job-details[hidden], .job-toggle[hidden], .mobile-menu-toggle[hidden] { display: none; }
   .section-nav { position: fixed; z-index: 10; right: var(--nav-inset); top: var(--nav-top); display: flex; flex-direction: column; gap: .5rem; width: var(--nav-width); max-height: calc(100svh - var(--nav-top) - .5rem); overflow-y: auto; padding: .75rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: 0 8px 32px #00000029; }
   .section-link { display: flex; flex-shrink: 0; align-items: center; gap: .85rem; min-height: 56px; padding: 1rem .85rem; border-radius: .6rem; color: var(--muted); text-decoration: none; font-size: clamp(.875rem, 1.05vw, 1rem); transition: color 200ms, background 200ms; }
   .section-link:hover { background: var(--surface-hover); }
@@ -450,18 +525,63 @@ const projects = [
     .section-short-label { display: inline; font-size: .65rem; }
   }
   @media (max-width: 760px) {
-    .intro { grid-template-columns: 1fr; gap: 3rem; }
-    .portrait { width: min(100% - .75rem, 23rem); justify-self: center; }
-    h1 { font-size: clamp(3rem, 11vw, 4.5rem); }
-  }
-  @media (max-width: 500px) {
-    :root { --nav-width: 3.75rem; --nav-inset: .5rem; --nav-gap: .75rem; }
-    body { padding-left: 1.25rem; }
-    header { align-items: flex-start; }
-    .wordmark span { max-width: 13ch; line-height: 1.4; }
-    h1 { font-size: clamp(2.6rem, 10vw, 4rem); }
-    h2 { font-size: clamp(2.4rem, 9vw, 3rem); }
-    .summary { font-size: 1rem; }
+    body { padding: 0 1rem; font-size: .9375rem; }
+    header { align-items: flex-start; padding: 1rem 7rem 1rem 0; }
+    .wordmark { font-size: .9375rem; }
+    .wordmark span { max-width: 24ch; font-size: .75rem; line-height: 1.4; }
+    .github-link { display: none; }
+    .mobile-menu-toggle { position: fixed; z-index: 11; top: var(--nav-top); right: 1rem; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); color: var(--ink); font: inherit; font-size: .8rem; cursor: pointer; }
+    .mobile-menu-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+    .mobile-menu-toggle svg, .job-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .section-nav { position: static; width: 100%; max-height: none; margin-top: 1rem; padding: .5rem; gap: .2rem; }
+    .section-nav[data-mobile-menu="true"] { position: fixed; top: calc(var(--nav-top) + 3.25rem); right: 1rem; width: min(16rem, calc(100vw - 2rem)); max-height: calc(100svh - var(--nav-top) - 4rem); margin: 0; }
+    .section-nav[data-mobile-menu="true"]:not([data-open="true"]) { display: none; }
+    .section-link { flex-direction: row; justify-content: flex-start; gap: .75rem; min-height: 44px; padding: .65rem .8rem; font-size: .875rem; }
+    .section-label { display: inline; }
+    .section-short-label { display: none; }
+    .panel { padding: 2.5rem 0; scroll-margin-top: 4.25rem; }
+    .section-heading { margin-bottom: 1.25rem; }
+    h1 { font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.1; margin: 0; }
+    h2 { font-size: clamp(1.6rem, 6.2vw, 2rem); line-height: 1.15; margin-bottom: 0; }
+    h3, .skills h3 { font-size: 1.25rem; line-height: 1.25; }
+    .intro { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; padding-top: 2rem; }
+    .intro-copy { display: contents; }
+    .intro-copy h1 { order: 0; }
+    .summary { order: 1; font-size: .9375rem; line-height: 1.55; margin: 0; max-width: none; }
+    .portrait { order: 2; align-self: center; width: min(70%, 14rem); padding: .5rem; margin: .25rem 0; transform: none; }
+    figcaption { gap: .25rem; padding: .6rem .1rem .1rem; font-size: .6875rem; }
+    .intro-actions { order: 3; }
+    .project-link { display: flex; justify-content: center; min-height: 44px; margin-top: 0; padding: .75rem 1rem; font-size: .875rem; }
+    .focus-areas { justify-content: center; gap: .5rem .8rem; margin-top: 1rem; font-size: .75rem; }
+    .cards, .contact-links { grid-template-columns: 1fr; gap: .75rem; }
+    article { min-width: 0; padding: 1rem; border-top-width: 2px; }
+    article:hover, .project-link:hover { transform: none; box-shadow: none; }
+    article p { margin: .65rem 0; line-height: 1.55; }
+    .tools { font-size: .75rem; }
+    .experience-list { gap: .75rem; }
+    .experience .experience-period { font-size: .75rem; margin-bottom: .5rem; }
+    .experience .experience-company { font-size: .8125rem; margin-top: .5rem; }
+    .experience-company span { display: block; font-size: .75rem; }
+    .job-toggle { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 44px; margin-top: .75rem; padding: .65rem 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--accent); font: inherit; font-size: .8125rem; text-align: left; cursor: pointer; }
+    .job-toggle .job-hide, .job-toggle[aria-expanded="true"] .job-show { display: none; }
+    .job-toggle[aria-expanded="true"] .job-hide { display: inline; }
+    .job-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .job-details { display: block; width: 100%; font-size: .875rem; }
+    .experience-highlights { padding-left: 1rem; margin: .75rem 0 0; }
+    .experience-highlights li + li { margin-top: .65rem; }
+    .credentials { margin-top: 1rem; }
+    .credentials h4 { font-size: .9375rem; }
+    .credentials .credential-period { font-size: .75rem; }
+    .credentials li + li { margin-top: 1rem; padding-top: 1rem; }
+    .skill-list { gap: .4rem; margin-top: .85rem; }
+    .skill-list li { padding: .3rem .5rem; font-size: .75rem; }
+    .skills .skill-note { font-size: .75rem; margin-top: .5rem; }
+    .languages { font-size: .8125rem; margin-top: 1.25rem; }
+    .contact-card { gap: .75rem; padding: 1rem; }
+    .contact-label { font-size: 1.25rem; }
+    .contact-detail, .contact-github { font-size: .8125rem; }
+    .contact-github { margin-top: 1.25rem; }
+    footer { padding: 1rem 0 3.5rem; font-size: .75rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
