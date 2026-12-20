@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../../images/Profile.webp";
+import PipelineBackground from "../components/PipelineBackground.astro";
 
 const github = "https://github.com/oleg-volkov-dev";
 // Public contact details. Keep phone numbers out of the portfolio.
@@ -147,6 +148,7 @@ const projects = [
     <title>Oleg Volkov | MLOps / AI Infrastructure Engineer</title>
   </head>
   <body>
+    <PipelineBackground />
     <a class="skip-link" href="#overview">Skip to content</a>
     <header>
       <a class="wordmark" href="#overview">Oleg Volkov<span>MLOps / AI infrastructure engineer</span></a>
@@ -359,13 +361,14 @@ const projects = [
     --nav-width: clamp(11.5rem, 14vw, 15rem);
     --nav-inset: clamp(.5rem, 1.5vw, 2.5rem);
     --nav-gap: clamp(1rem, 2vw, 3rem);
+    --nav-top: max(.5rem, env(safe-area-inset-top));
     font-family: Inter, system-ui, sans-serif;
     background: var(--background);
     color: var(--ink);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { max-width: 92rem; margin: auto; padding: 0 calc(var(--nav-width) + var(--nav-inset) + var(--nav-gap)) 0 clamp(1.25rem, 5vw, 5rem); }
+  body { isolation: isolate; max-width: 92rem; margin: auto; padding: 0 calc(var(--nav-width) + var(--nav-inset) + var(--nav-gap)) 0 clamp(1.25rem, 5vw, 5rem); }
   header { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
   a { color: var(--accent); text-underline-offset: .2em; }
   a:hover { color: var(--accent-hover); }
@@ -376,7 +379,7 @@ const projects = [
   .wordmark { color: var(--ink); font-weight: 750; text-decoration: none; }
   .wordmark span { display: block; font-size: .875rem; color: var(--muted); font-weight: 400; margin-top: .3rem; }
   .github-link { font-size: .94rem; }
-  .section-nav { position: fixed; z-index: 10; right: var(--nav-inset); top: 0; display: flex; flex-direction: column; gap: .5rem; width: var(--nav-width); max-height: calc(100svh - .5rem); overflow-y: auto; padding: .75rem; border: 1px solid var(--line); border-radius: 0 0 1rem 1rem; background: var(--surface); box-shadow: 0 8px 32px #00000029; }
+  .section-nav { position: fixed; z-index: 10; right: var(--nav-inset); top: var(--nav-top); display: flex; flex-direction: column; gap: .5rem; width: var(--nav-width); max-height: calc(100svh - var(--nav-top) - .5rem); overflow-y: auto; padding: .75rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: 0 8px 32px #00000029; }
   .section-link { display: flex; flex-shrink: 0; align-items: center; gap: .85rem; min-height: 56px; padding: 1rem .85rem; border-radius: .6rem; color: var(--muted); text-decoration: none; font-size: clamp(.875rem, 1.05vw, 1rem); transition: color 200ms, background 200ms; }
   .section-link:hover { background: var(--surface-hover); }
   .section-link[aria-current="location"] { color: var(--background); background: var(--accent); }

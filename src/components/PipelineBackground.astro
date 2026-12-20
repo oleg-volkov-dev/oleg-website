@@ -1,0 +1,103 @@
+<div class="pipeline-background" data-paused="true" aria-hidden="true">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <path id="pipeline-ingest" pathLength="1000" d="M-40 170H150Q180 170 180 200V360Q180 390 210 390H330Q360 390 360 420V690Q360 720 390 720H690" />
+      <path id="pipeline-deploy" pathLength="1000" d="M980 -40V140Q980 170 1010 170H1280Q1310 170 1310 200V510Q1310 540 1340 540H1450Q1480 540 1480 570V1040" />
+      <path id="pipeline-feedback" pathLength="1000" d="M1640 800H1210Q1180 800 1180 830V870Q1180 900 1150 900H640Q610 900 610 870V830Q610 800 580 800H120Q90 800 90 770V570" />
+    </defs>
+    <g class="pipeline-tracks">
+      <use href="#pipeline-ingest" />
+      <use href="#pipeline-deploy" />
+      <use href="#pipeline-feedback" />
+      <path d="M180 285H55M1310 330H1530M1480 690H1360M820 900V790" />
+    </g>
+    <g class="pipeline-signals">
+      <use href="#pipeline-ingest" class="signal signal-ingest" />
+      <use href="#pipeline-deploy" class="signal signal-deploy" />
+      <use href="#pipeline-feedback" class="signal signal-feedback" />
+    </g>
+    <g class="pipeline-nodes">
+      <!-- Storage, compute, deployment, and monitoring stages. -->
+      <path d="M156 252V280C156 292 204 292 204 280V252M156 266C156 278 204 278 204 266" />
+      <ellipse cx="180" cy="252" rx="24" ry="8" />
+      <rect x="332" y="482" width="56" height="56" rx="10" />
+      <rect x="347" y="497" width="26" height="26" rx="4" />
+      <path d="M345 482V472M360 482V472M375 482V472M345 538V548M360 538V548M375 538V548" />
+      <rect x="1282" y="302" width="56" height="56" rx="10" />
+      <path d="M1297 319H1323M1297 330H1323M1297 341H1313" />
+      <rect x="1452" y="662" width="56" height="56" rx="10" />
+      <path d="M1462 692H1471L1477 677L1485 703L1491 687H1498" />
+      <circle cx="610" cy="850" r="9" />
+      <circle cx="90" cy="610" r="9" />
+      <circle cx="1130" cy="170" r="9" />
+      <circle cx="1020" cy="900" r="9" />
+    </g>
+    <g class="pipeline-beacons">
+      <circle class="beacon" cx="360" cy="510" r="4" />
+      <circle class="beacon beacon-delayed" cx="1310" cy="330" r="4" />
+      <circle class="beacon" cx="1480" cy="690" r="4" />
+    </g>
+  </svg>
+</div>
+<button class="motion-toggle" type="button" aria-label="Pause background animation" title="Pause background animation" hidden>
+  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+    <path class="pause-icon" d="M5 3V13M11 3V13" />
+    <path class="play-icon" d="M5 3L13 8L5 13Z" />
+  </svg>
+</button>
+
+<script>
+  const background = document.querySelector<HTMLElement>(".pipeline-background")!;
+  const toggle = document.querySelector<HTMLButtonElement>(".motion-toggle")!;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = false;
+
+  function syncMotion() {
+    background.dataset.paused = String(paused || document.hidden || reducedMotion.matches);
+    toggle.hidden = reducedMotion.matches;
+    toggle.dataset.paused = String(paused);
+    const label = paused ? "Resume background animation" : "Pause background animation";
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+  }
+
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    syncMotion();
+  });
+  reducedMotion.addEventListener("change", syncMotion);
+  document.addEventListener("visibilitychange", syncMotion);
+  syncMotion();
+</script>
+
+<style>
+  .pipeline-background { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; mask-image: radial-gradient(ellipse at 45% 40%, transparent 10%, #0008 55%, #000 85%); }
+  .pipeline-background svg { display: block; width: 100%; height: 100%; }
+  .pipeline-tracks, .pipeline-nodes { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .18; }
+  .pipeline-nodes { fill: var(--background); stroke-width: 1.2; opacity: .28; }
+  .pipeline-signals { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: .45; }
+  .signal { stroke-dasharray: 8 992; animation: pipeline-flow 38s linear infinite; }
+  .signal-deploy { animation-duration: 46s; animation-delay: -18s; }
+  .signal-feedback { animation-duration: 54s; animation-delay: -30s; }
+  .pipeline-beacons { fill: var(--accent); }
+  .beacon { opacity: .15; animation: pipeline-breathe 16s ease-in-out infinite; }
+  .beacon-delayed { animation-delay: -8s; }
+  .pipeline-background[data-paused="true"] .signal, .pipeline-background[data-paused="true"] .beacon { animation-play-state: paused; }
+  @keyframes pipeline-flow { to { stroke-dashoffset: -1000; } }
+  @keyframes pipeline-breathe { 50% { opacity: .4; } }
+  .motion-toggle { position: fixed; z-index: 5; bottom: .75rem; left: .75rem; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--background); color: var(--muted); cursor: pointer; }
+  .motion-toggle[hidden] { display: none; }
+  .motion-toggle:hover { color: var(--accent); border-color: var(--accent); }
+  .motion-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .motion-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+  .play-icon, .motion-toggle[data-paused="true"] .pause-icon { display: none; }
+  .motion-toggle[data-paused="true"] .play-icon { display: block; }
+  @media (max-width: 760px) {
+    .pipeline-background { opacity: .55; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .signal, .beacon { animation: none; }
+    .pipeline-signals { display: none; }
+    .motion-toggle { display: none; }
+  }
+</style>

@@ -9,6 +9,10 @@ A fixed menu on the right highlights the section being read and provides smooth
 scrolling between sections. On smaller screens it uses compact labels. Links also
 work without JavaScript, and scrolling respects reduced-motion preferences.
 
+The decorative pipeline background lives in `src/components/PipelineBackground.astro`.
+Its slow animation respects reduced-motion preferences and can be paused with the
+button in the bottom-left corner.
+
 Update your degree and certifications in
 the `degrees` and `certifications` arrays near the top of `src/pages/index.astro`.
 Each entry has a `title` and `institution`, with optional `period` and `url` fields
