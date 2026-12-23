@@ -3,8 +3,8 @@
 An Astro portfolio for oleg-volkov.com. Edit the homepage and project list in
 `src/pages/index.astro`.
 
-The homepage flows through Overview, Experience, Projects, Skills, Education, and Contact,
-with direct links at `#overview`, `#experience`, `#projects`, `#skills`, `#education`, and `#contact`.
+The homepage flows through Overview, Experience, Projects, Education, Skills, and Contact,
+with direct links at `#overview`, `#experience`, `#projects`, `#education`, `#skills`, and `#contact`.
 A fixed menu on the right highlights the section being read and provides smooth
 scrolling between sections. On smaller screens it uses compact labels. Links also
 work without JavaScript, and scrolling respects reduced-motion preferences.
