@@ -105,7 +105,8 @@ Set the custom domain to `oleg-volkov.com` in Pages before pointing DNS at it.
 
 ## Project pages
 
-Homepage cards open `/projects/driftwatch/` and `/projects/canaryvision/`.
+Homepage cards open `/projects/driftwatch/`, `/projects/canaryvision/`, and
+`/projects/snitchilibrium/`.
 `src/pages/projects/[slug].astro` generates each page from the shared, typed
 project list in `src/data/projects.ts`. Each entry includes its overview,
 workflow, scenarios, limitations, setup instructions, and repository guides.
@@ -118,6 +119,15 @@ The homepage card and dedicated page are generated together. Use the same square
 logo format for a consistent project identity; `accent`, `logo`, and `logoAlt`
 control the card, page accents, hero emblem, and favicon.
 
-DriftWatch’s owl, CanaryVision’s bird, and both dashboard screenshots are copied
-from their source repositories. Assets are bundled locally, so builds and page
+Project icons, dashboard screenshots, and Snitchilibrium’s title, character,
+and terrain artwork are copied from their source repositories. Assets are bundled locally, so builds and page
 loads do not depend on those sibling repositories or remote image hosts.
+
+Snitchilibrium’s artwork and character profiles live in
+`src/data/snitchilibrium-artwork.ts`. Its optional `artwork` entry enables the
+illustrated hero and character gallery; the gallery shows every profile when
+JavaScript is unavailable. `workflowTitle`, `scenariosTitle`, `scenarioLabel`,
+and `footer` let projects adapt the shared copy to their subject.
+
+Project pages intentionally omit large numeric stat blocks. Keep any necessary
+technical numbers in the explanations where they have context.

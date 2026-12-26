@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import type { snitchilibriumArtwork } from "../data/snitchilibrium-artwork";
+interface Props { artwork: typeof snitchilibriumArtwork }
+const { artwork } = Astro.props;
+---
+<div class="character-gallery">
+  <div class="character-picker" role="group" aria-label="Choose a character to explore" hidden>
+    {artwork.characters.map((character, index) => (
+      <button type="button" aria-pressed={index === 0 ? "true" : "false"} aria-controls={`character-${index}`} style={`--character-color: ${character.color}`}>
+        <Image src={character.image} alt="" width={80} height={80} format="webp" loading="lazy" />
+        <span>{character.name}</span>
+      </button>
+    ))}
+  </div>
+  <p class="selection-status" aria-live="polite" aria-atomic="true"></p>
+  <div class="character-profiles">
+    {artwork.characters.map((character, index) => (
+      <article class="character-profile" id={`character-${index}`} aria-labelledby={`character-name-${index}`} style={`--character-color: ${character.color}`}>
+        <div class="portrait-stage">
+          <span class="orbit" aria-hidden="true"></span>
+          <Image src={character.image} alt={`${character.name} character illustration`} widths={[320, 640]} sizes="(max-width: 760px) 240px, 360px" format="webp" loading="lazy" />
+        </div>
+        <div class="character-copy">
+          <p class="role">{character.role}</p>
+          <h3 id={`character-name-${index}`}>{character.name}</h3>
+          <ul class="traits" aria-label={`${character.name} tendencies`}>{character.traits.map(trait => <li>{trait}</li>)}</ul>
+          <p>{character.description}</p>
+          <div class="watch-for"><span>Watch for</span><p>{character.prompt}</p></div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="gallery-note">Same trait budget. Different priorities. These profiles describe tendencies, not scripted outcomes.</p>
+  <div class="terrain">
+    {artwork.terrain.map(item => <article><Image src={item.image} alt="" width={96} height={96} format="webp" loading="lazy" /><div><h3>{item.name}</h3><p>{item.description}</p></div></article>)}
+  </div>
+</div>
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>(".character-gallery")) {
+    const picker = gallery.querySelector<HTMLElement>(".character-picker")!;
+    const buttons = [...picker.querySelectorAll<HTMLButtonElement>("button")];
+    const profiles = [...gallery.querySelectorAll<HTMLElement>(".character-profile")];
+    const status = gallery.querySelector<HTMLElement>(".selection-status")!;
+
+    function selectCharacter(index: number, announce = true) {
+      buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+      profiles.forEach((profile, i) => { profile.hidden = i !== index; });
+      if (announce) status.textContent = `Showing ${buttons[index].textContent?.trim()}.`;
+    }
+
+    buttons.forEach((button, index) => button.addEventListener("click", () => selectCharacter(index)));
+    selectCharacter(0, false);
+    picker.hidden = false;
+  }
+</script>
+<style>
+  .character-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; margin: 2rem 0 1rem; }
+  .character-picker[hidden], .character-profile[hidden] { display: none; }
+  button { display: flex; flex-direction: column; align-items: center; gap: .4rem; min-width: 0; padding: .5rem .15rem .65rem; background: var(--surface); border: 1px solid var(--line); border-radius: .4rem; color: var(--muted); font: inherit; font-size: .65rem; cursor: pointer; transition: border-color 160ms, background 160ms; }
+  button img { display: block; width: 64px; max-width: 100%; height: auto; }
+  button:hover { border-color: var(--character-color); color: var(--ink); }
+  button[aria-pressed="true"] { border-color: var(--character-color); background: color-mix(in srgb, var(--character-color) 13%, var(--background)); color: var(--character-color); box-shadow: inset 0 -2px var(--character-color); }
+  .character-profile { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; min-height: 390px; gap: 2rem; padding: 2rem; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .6rem; background: radial-gradient(ellipse at 15% 60%, color-mix(in srgb, var(--character-color) 10%, transparent), transparent 65%), var(--background); }
+  .portrait-stage { position: relative; display: grid; place-items: center; min-width: 0; }
+  .portrait-stage img { position: relative; display: block; width: 100%; max-width: 360px; height: auto; filter: drop-shadow(0 12px 18px #0005); }
+  .orbit { position: absolute; inset: 12%; border: 1px solid color-mix(in srgb, var(--character-color) 22%, transparent); border-radius: 50%; }
+  .orbit::after { content: ""; position: absolute; inset: -15px; border: 1px dashed color-mix(in srgb, var(--character-color) 12%, transparent); border-radius: 50%; }
+  .role, .watch-for > span { font-size: .65rem; text-transform: uppercase; letter-spacing: .13em; color: var(--character-color); }
+  .character-copy h3 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 Georgia, serif; letter-spacing: -.035em; margin: .75rem 0 1.25rem; }
+  p { font-size: .875rem; color: var(--muted); line-height: 1.75; }
+  .traits { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+  .traits li { border: 1px solid var(--line); border-radius: .25rem; padding: .35rem .5rem; font-size: .65rem; color: var(--muted); }
+  .watch-for { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; }
+  .watch-for p { color: var(--ink); margin: .5rem 0 0; }
+  .gallery-note { font-size: .75rem; }
+  .terrain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--line); }
+  .terrain img { width: 72px; height: 72px; object-fit: contain; }
+  .terrain h3 { font-size: .95rem; font-weight: 600; margin: .5rem 0; }
+  .terrain p { font-size: .8rem; margin: 0; }
+  .selection-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 1000px) { .character-picker { grid-template-columns: repeat(5, minmax(0, 1fr)); } .character-profile { padding: 1.5rem; gap: 1.25rem; } }
+  @media (max-width: 760px) {
+    .character-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+    button { font-size: .6rem; }
+    button img { width: 56px; }
+    .character-profile { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem; }
+    .portrait-stage img { width: 240px; max-width: 100%; }
+    .portrait-stage { max-width: 260px; width: 100%; margin: auto; }
+    .terrain { grid-template-columns: 1fr; gap: 1.25rem; }
+    .terrain article { display: flex; align-items: center; gap: 1rem; }
+    .terrain img { flex-shrink: 0; }
+    .terrain h3 { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>

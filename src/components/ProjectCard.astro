@@ -1,0 +1,39 @@
+---
+import type { Project } from "../data/projects";
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<article class="project-card" style={`--project-accent: ${project.accent}`}>
+  <a class="project-main" href={`/projects/${project.slug}/`} aria-labelledby={`project-${project.slug}`}>
+    <div class="identity">
+      <img src={project.logo} alt="" width="56" height="56" loading="lazy" />
+      <div><span class="eyebrow">Project study</span><h3 id={`project-${project.slug}`}>{project.name}</h3></div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </div>
+    <p class="question">{project.question}</p>
+    <p class="description">{project.description}</p>
+    <p class="tools">{project.tools.slice(0, 3).join(" · ")}</p>
+    <span class="read">Explore project <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="repository" href={project.repo} aria-label={`View ${project.name} on GitHub`}>View repository <span aria-hidden="true">↗</span></a>
+</article>
+<style>
+  .project-card { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--project-accent); transition: border-color 180ms, transform 180ms; }
+  .project-card:hover, .project-card:focus-within { border-color: var(--project-accent); transform: translateY(-3px); }
+  .project-main { display: flex; flex: 1; flex-direction: column; padding: clamp(1.25rem, 3vw, 2rem); color: var(--ink); text-decoration: none; }
+  .project-main:focus-visible { outline: 3px solid var(--project-accent); outline-offset: -5px; }
+  .identity { display: flex; align-items: center; gap: 1rem; }
+  .identity img { flex-shrink: 0; }
+  .identity > div { min-width: 0; }
+  .eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: .65rem; }
+  h3 { font: 500 clamp(1.1rem, 1.7vw, 1.65rem)/1.2 Georgia, serif; margin: .2rem 0 0; }
+  .arrow { margin-left: auto; align-self: flex-start; color: var(--project-accent); font-size: 1.3rem; }
+  p { line-height: 1.6; }
+  .question { margin: 1.5rem 0 .5rem; font-weight: 650; }
+  .description { color: var(--muted); margin: 0 0 1.25rem; }
+  .tools { color: var(--project-accent); font-size: .8rem; margin: auto 0 1.25rem; }
+  .read { display: flex; justify-content: space-between; color: var(--project-accent); font-size: .9rem; }
+  .repository { margin: 0 clamp(1.25rem, 3vw, 2rem); padding: 1rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; text-underline-offset: .25em; }
+  .repository:hover { color: var(--project-accent); }
+  @media (prefers-reduced-motion: reduce) { .project-card { transition: none; } .project-card:hover, .project-card:focus-within { transform: none; } }
+</style>
