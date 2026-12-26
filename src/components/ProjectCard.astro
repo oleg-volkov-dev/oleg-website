@@ -15,7 +15,6 @@ const { project } = Astro.props;
     <p class="tools">{project.tools.slice(0, 3).join(" · ")}</p>
     <span class="read">Explore project <span aria-hidden="true">→</span></span>
   </a>
-  <a class="repository" href={project.repo} aria-label={`View ${project.name} on GitHub`}>View repository <span aria-hidden="true">↗</span></a>
 </article>
 <style>
   .project-card { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--project-accent); transition: border-color 180ms, transform 180ms; }
@@ -33,7 +32,5 @@ const { project } = Astro.props;
   .description { color: var(--muted); margin: 0 0 1.25rem; }
   .tools { color: var(--project-accent); font-size: .8rem; margin: auto 0 1.25rem; }
   .read { display: flex; justify-content: space-between; color: var(--project-accent); font-size: .9rem; }
-  .repository { margin: 0 clamp(1.25rem, 3vw, 2rem); padding: 1rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; text-underline-offset: .25em; }
-  .repository:hover { color: var(--project-accent); }
   @media (prefers-reduced-motion: reduce) { .project-card { transition: none; } .project-card:hover, .project-card:focus-within { transform: none; } }
 </style>

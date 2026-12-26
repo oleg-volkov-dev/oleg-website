@@ -16,7 +16,8 @@ button in the bottom-left corner.
 Update your degree and certifications in
 the `degrees` and `certifications` arrays near the top of `src/pages/index.astro`.
 Each entry has a `title` and `institution`, with optional `period` and `url` fields
-for dates and a credential link or PDF. Empty lists show “details coming soon.”
+for dates and a credential link or PDF. The degree entry uses
+`images/uoregon-logo.png` through its optional `logo` field. Empty lists show “details coming soon.”
 
 Update roles in the `workExperience` array in the same file, most recent first.
 Each entry has `role`, `company`, and `period` fields, with optional `location`,

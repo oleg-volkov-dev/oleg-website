@@ -24,7 +24,7 @@ export type Project = {
   footer?: string;
   workflow: { title: string; description: string }[];
   decisions: { title: string; description: string }[];
-  scenarios: { name: string; description: string; outcome: string }[];
+  scenarios: { name: string; description: string }[];
   scenarioNote: string;
   screenshot: ImageMetadata;
   screenshotAlt: string;
@@ -64,11 +64,11 @@ export const projects: Project[] = [
       { title: "An observable decision", description: "The dashboard exposes service health, the API’s loaded model, pipeline progress, and release explanations. MLflow stores runs and models; Prometheus and Grafana surface API and monitoring metrics." },
     ],
     scenarios: [
-      { name: "Feature drift", description: "Higher payment amounts, distances, and merchant risk; the underlying fraud rule stays fixed.", outcome: "Keep baseline" },
-      { name: "Black Friday", description: "Larger evening payments and a changed fraud rule test whether retraining earns a release.", outcome: "Keep baseline" },
-      { name: "Card testing", description: "Small payments with repeated attempts in about 1% of rows introduce a pattern the candidate can learn.", outcome: "Promote candidate" },
+      { name: "Feature drift", description: "Higher payment amounts, distances, and merchant risk; the underlying fraud rule stays fixed." },
+      { name: "Black Friday", description: "Larger evening payments and a changed fraud rule test whether retraining earns a release." },
+      { name: "Card testing", description: "Small payments with repeated attempts in about 1% of rows introduce a pattern the candidate can learn." },
     ],
-    scenarioNote: "Expected decisions with the supplied configurations and dependencies. Each full demo starts with a freshly promoted baseline; changing a configuration can change the result.",
+    scenarioNote: "Each full demo starts with a freshly promoted baseline. Results depend on the configuration and dependencies.",
     screenshot: driftwatchDashboard,
     screenshotAlt: "DriftWatch dashboard showing service health, a payment prediction form, and a completed card-testing run that promoted the candidate.",
     screenshotCaption: "The local dashboard brings service status, predictions, and the release decision into one view.",
@@ -107,9 +107,9 @@ export const projects: Project[] = [
       { title: "Reproducible local inference", description: "Dependencies, container base images, and model weights are pinned. After the initial build downloads dependencies and weights, the container runs without external network access and uses a non-root user." },
     ],
     scenarios: [
-      { name: "Reliable release", description: "Preserve baseline behavior and pass all three traffic stages before becoming the stable model.", outcome: "Promote candidate" },
-      { name: "Broken labels", description: "Shift the label map by one position. The first evaluation gate detects the defect and restores stable traffic.", outcome: "Automatic rollback" },
-      { name: "Load your own", description: "Upload a compatible MobileNetV3 Small state dict. Validate its architecture and tensors before starting the gated rollout.", outcome: "Evaluate candidate" },
+      { name: "Reliable release", description: "Preserve baseline behavior and pass all three traffic stages before becoming the stable model." },
+      { name: "Broken labels", description: "Shift the label map by one position. The first evaluation gate detects the defect and restores stable traffic." },
+      { name: "Load your own", description: "Upload a compatible MobileNetV3 Small state dict. Validate its architecture and tensors before starting the gated rollout." },
     ],
     scenarioNote: "The gate requires at least 75% top-1 and top-3 accuracy on four fixed samples. This is a regression smoke test, not a representative accuracy benchmark.",
     screenshot: canaryvisionDashboard,
@@ -153,9 +153,9 @@ export const projects: Project[] = [
       { title: "A world that pushes back", description: "Agents only see within a memory-derived radius, and remember encounters and resources. A closing death zone puts pressure on those decisions; a comfortable gathering strategy may become dangerous as space runs out." },
     ],
     scenarios: [
-      { name: "Accumulate", description: "Gather and protect resources, weigh the value of sharing, and decide whether a betrayal is worth its consequences.", outcome: "Reach the resource threshold" },
-      { name: "Outlast", description: "Survive combat and the closing death zone when no agent has secured a resource victory.", outcome: "Be the last agent alive" },
-      { name: "Coexist", description: "All surviving agents belong to one alliance and keep it intact through the cooperation countdown.", outcome: "Win together" },
+      { name: "Accumulate", description: "Gather and protect resources, weigh the value of sharing, and decide whether a betrayal is worth its consequences." },
+      { name: "Outlast", description: "Survive combat and the closing death zone when no agent has secured a resource victory." },
+      { name: "Coexist", description: "All surviving agents belong to one alliance and keep it intact through the cooperation countdown." },
     ],
     scenarioNote: "These are possible win conditions, not guaranteed outcomes for particular archetypes. Runs also stop at the configured tick limit; simultaneous elimination leaves no winner.",
     screenshot: snitchilibriumDashboard,

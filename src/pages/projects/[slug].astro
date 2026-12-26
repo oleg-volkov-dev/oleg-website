@@ -98,7 +98,7 @@ const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).pad
         <div class="section-label">{sectionLabel("Scenarios")}</div>
         <div class="section-content">
           <h2 id="scenarios-title">{project.scenariosTitle ?? "Make the behavior visible."}</h2>
-          <div class="scenarios">{project.scenarios.map((scenario, index) => <article><span class="scenario-index">{project.scenarioLabel ?? "Experiment"} 0{index + 1}</span><h3>{scenario.name}</h3><p>{scenario.description}</p><span class="outcome">{scenario.outcome}</span></article>)}</div>
+          <div class="scenarios">{project.scenarios.map((scenario, index) => <article><span class="scenario-index">{project.scenarioLabel ?? "Experiment"} 0{index + 1}</span><h3>{scenario.name}</h3><p>{scenario.description}</p></article>)}</div>
           <p class="note">{project.scenarioNote}</p>
           <aside class="scope"><h3>What this demo establishes</h3><p>{project.limits}</p></aside>
         </div>
@@ -193,8 +193,7 @@ const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).pad
   .scenarios article { display: flex; flex-direction: column; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1.25rem; }
   .scenario-index { color: var(--muted); font-size: .6rem; }
   .scenarios h3 { margin-top: 1.25rem; font-size: 1.05rem; }
-  .scenarios p { font-size: .85rem; margin: .5rem 0 1.5rem; }
-  .outcome { margin-top: auto; color: var(--accent); padding-top: .85rem; border-top: 1px solid var(--line); width: 100%; font-size: .75rem; font-weight: 600; }
+  .scenarios p { font-size: .85rem; margin: .5rem 0 0; }
   .note { font-size: .78rem; }
   .scope { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--background)); }
   .scope h3 { margin-top: 0; }
