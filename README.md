@@ -1,7 +1,7 @@
 # Oleg Volkov’s portfolio
 
-An Astro portfolio for oleg-volkov.com. Edit the homepage and project list in
-`src/pages/index.astro`.
+An Astro portfolio for oleg-volkov.com. Edit the homepage in
+`src/pages/index.astro` and project content in `src/data/projects.ts`.
 
 The homepage flows through Overview, Experience, Projects, Education, Skills, and Contact,
 with direct links at `#overview`, `#experience`, `#projects`, `#education`, `#skills`, and `#contact`.
@@ -102,3 +102,22 @@ Push this directory to the public GitHub repository
 Select Settings → Pages → Source → GitHub Actions in the repository.
 The included workflow deploys on pushes to main and supports manual runs.
 Set the custom domain to `oleg-volkov.com` in Pages before pointing DNS at it.
+
+## Project pages
+
+Homepage cards open `/projects/driftwatch/` and `/projects/canaryvision/`.
+`src/pages/projects/[slug].astro` generates each page from the shared, typed
+project list in `src/data/projects.ts`. Each entry includes its overview,
+workflow, scenarios, limitations, setup instructions, and repository guides.
+Copy is curated from the projects’ local READMEs and documentation; update it
+when project behavior changes.
+
+To add a project, add an entry to that list, put its SVG logo in
+`public/projects/`, and import its dashboard screenshot from `images/projects/`.
+The homepage card and dedicated page are generated together. Use the same square
+logo format for a consistent project identity; `accent`, `logo`, and `logoAlt`
+control the card, page accents, hero emblem, and favicon.
+
+DriftWatch’s owl, CanaryVision’s bird, and both dashboard screenshots are copied
+from their source repositories. Assets are bundled locally, so builds and page
+loads do not depend on those sibling repositories or remote image hosts.

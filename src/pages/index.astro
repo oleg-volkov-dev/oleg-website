@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import portrait from "../../images/Profile.webp";
 import PipelineBackground from "../components/PipelineBackground.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
 
 const github = "https://github.com/oleg-volkov-dev";
 // Public contact details. Keep phone numbers out of the portfolio.
@@ -122,22 +124,6 @@ const skillGroups = [
   },
 ];
 const languages = ["English", "Russian"];
-const projects = [
-  {
-    name: "DriftWatch",
-    question: "When should a new model replace the one in production?",
-    description: "A local ML pipeline monitors synthetic payment data for drift and compares candidate models against the current model on the same held-out data.",
-    tools: "Python · MLflow · Evidently",
-    repo: "DriftWatch",
-  },
-  {
-    name: "CanaryVision",
-    question: "Would a rollout catch an image classifier with the wrong labels?",
-    description: "A FastAPI service rolls out MobileNetV3 in stages. A deliberately broken label map demonstrates how a failed model check triggers rollback.",
-    tools: "PyTorch · FastAPI · GitHub Actions",
-    repo: "canary-vision",
-  },
-];
 ---
 <!doctype html>
 <html lang="en">
@@ -242,15 +228,7 @@ const projects = [
           <h2 id="project-heading">Projects</h2>
         </div>
         <div class="cards">
-          {projects.map(project => (
-            <article>
-              <h3>{project.name}</h3>
-              <p class="question">{project.question}</p>
-              <p>{project.description}</p>
-              <p class="tools">{project.tools}</p>
-              <a href={github + "/" + project.repo} aria-label={"View " + project.name + " on GitHub"}>View repository</a>
-            </article>
-          ))}
+          {projects.map(project => <ProjectCard project={project} />)}
         </div>
       </section>
       <section id="education" class="panel education" aria-labelledby="education-heading" tabindex="-1">
@@ -475,7 +453,6 @@ const projects = [
   .panel:focus { outline: none; }
   .panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
   .intro { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-  .tools { font-size: .88rem; color: var(--accent); }
   h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 500; }
   h1 { font-size: clamp(3.3rem, 6.5vw, 5.8rem); line-height: 1.04; letter-spacing: -.045em; margin: 1rem 0 1.5rem; }
   .accent { color: var(--accent); }
@@ -496,7 +473,6 @@ const projects = [
   article > a { margin-top: auto; }
   h3 { font-size: 2rem; margin: 0; }
   article p { line-height: 1.55; color: var(--muted); }
-  .question { color: var(--ink); font-weight: 650; }
   .credentials { list-style: none; padding: 0; margin: 1.5rem 0 0; width: 100%; }
   .credentials li + li { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
   .credentials h4 { font-size: 1.1rem; line-height: 1.4; margin: 0; }
@@ -565,7 +541,6 @@ const projects = [
     article { min-width: 0; padding: 1rem; border-top-width: 2px; }
     article:hover, .project-link:hover { transform: none; box-shadow: none; }
     article p { margin: .65rem 0; line-height: 1.55; }
-    .tools { font-size: .75rem; }
     .experience-list { gap: .75rem; }
     .experience .experience-period { font-size: .75rem; margin-bottom: .5rem; }
     .experience .experience-company { font-size: .8125rem; margin-top: .5rem; }
