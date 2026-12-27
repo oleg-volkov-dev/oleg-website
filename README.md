@@ -1,7 +1,7 @@
 # Oleg Volkov’s portfolio
 
-An Astro portfolio for oleg-volkov.com. Edit the homepage and project list in
-`src/pages/index.astro`.
+An Astro portfolio for oleg-volkov.com. Edit the homepage in
+`src/pages/index.astro` and project content in `src/data/projects.ts`.
 
 The homepage flows through Overview, Experience, Projects, Education, Skills, and Contact,
 with direct links at `#overview`, `#experience`, `#projects`, `#education`, `#skills`, and `#contact`.
@@ -16,7 +16,8 @@ button in the bottom-left corner.
 Update your degree and certifications in
 the `degrees` and `certifications` arrays near the top of `src/pages/index.astro`.
 Each entry has a `title` and `institution`, with optional `period` and `url` fields
-for dates and a credential link or PDF. Empty lists show “details coming soon.”
+for dates and a credential link or PDF. The degree entry uses
+`images/uoregon-logo.png` through its optional `logo` field. Empty lists show “details coming soon.”
 
 Update roles in the `workExperience` array in the same file, most recent first.
 Each entry has `role`, `company`, and `period` fields, with optional `location`,
@@ -102,3 +103,32 @@ Push this directory to the public GitHub repository
 Select Settings → Pages → Source → GitHub Actions in the repository.
 The included workflow deploys on pushes to main and supports manual runs.
 Set the custom domain to `oleg-volkov.com` in Pages before pointing DNS at it.
+
+## Project pages
+
+Homepage cards open `/projects/driftwatch/`, `/projects/canaryvision/`, and
+`/projects/snitchilibrium/`.
+`src/pages/projects/[slug].astro` generates each page from the shared, typed
+project list in `src/data/projects.ts`. Each entry includes its overview,
+workflow, scenarios, limitations, setup instructions, and repository guides.
+Copy is curated from the projects’ local READMEs and documentation; update it
+when project behavior changes.
+
+To add a project, add an entry to that list, put its SVG logo in
+`public/projects/`, and import its dashboard screenshot from `images/projects/`.
+The homepage card and dedicated page are generated together. Use the same square
+logo format for a consistent project identity; `accent`, `logo`, and `logoAlt`
+control the card, page accents, hero emblem, and favicon.
+
+Project icons, dashboard screenshots, and Snitchilibrium’s title, character,
+and terrain artwork are copied from their source repositories. Assets are bundled locally, so builds and page
+loads do not depend on those sibling repositories or remote image hosts.
+
+Snitchilibrium’s artwork and character profiles live in
+`src/data/snitchilibrium-artwork.ts`. Its optional `artwork` entry enables the
+illustrated hero and character gallery; the gallery shows every profile when
+JavaScript is unavailable. `workflowTitle`, `scenariosTitle`, `scenarioLabel`,
+and `footer` let projects adapt the shared copy to their subject.
+
+Project pages intentionally omit large numeric stat blocks. Keep any necessary
+technical numbers in the explanations where they have context.

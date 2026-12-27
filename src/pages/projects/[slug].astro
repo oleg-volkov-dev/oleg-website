@@ -1,0 +1,239 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../../data/projects";
+import { projects } from "../../data/projects";
+import PipelineBackground from "../../components/PipelineBackground.astro";
+import CharacterGallery from "../../components/CharacterGallery.astro";
+
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+const otherProjects = projects.filter(other => other.slug !== project.slug);
+const sections = ["Overview", ...(project.artwork ? ["Characters"] : []), "Workflow", "Scenarios", "Explore"];
+const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).padStart(2, "0")} / ${name}`;
+---
+<!doctype html>
+<html lang="en" data-artwork={project.artwork ? "true" : undefined} style={`--accent: ${project.accent}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={project.description} />
+    <meta property="og:title" content={`${project.name} — Oleg Volkov`} />
+    <meta property="og:description" content={project.description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(`/projects/${project.slug}/`, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={project.logo} />
+    <title>{project.name} | Oleg Volkov</title>
+  </head>
+  <body>
+    {project.artwork ? <div class="arena-background" aria-hidden="true"></div> : <PipelineBackground />}
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/">Oleg Volkov<span>MLOps / AI infrastructure engineer</span></a>
+      <a class="back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class:list={["hero", { "hero-with-art": project.artwork }]} aria-labelledby="project-title">
+        <div class="hero-copy">
+          <p class="eyebrow">{project.category}</p>
+          <div class="hero-title-row">
+            <h1 id="project-title">{project.name}<span class="title-dot">.</span></h1>
+            <img class="mobile-hero-logo" src={project.logo} alt="" width="40" height="40" />
+          </div>
+          <p class="headline">{project.headline}</p>
+          <p class="hero-description">{project.description}</p>
+          <div class="hero-actions">
+            <a class="button" href={project.repo}>View on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        {project.artwork ? (
+          <figure class="hero-art">
+            <a href={project.artwork.title.src} aria-label="Open full-size Snitchilibrium title artwork">
+              <Image src={project.artwork.title} alt={project.artwork.titleAlt} widths={[640, 1024, 1600]} sizes="(max-width: 760px) calc(100vw - 32px), 52vw" format="webp" loading="eager" fetchpriority="high" />
+            </a>
+            <figcaption>A cast of competing instincts.</figcaption>
+          </figure>
+        ) : <div class="hero-logo" aria-hidden="true">
+          <img src={project.logo} alt="" width="208" height="208" fetchpriority="high" />
+        </div>}
+      </section>
+      <nav class="project-nav" aria-label="Project sections">
+        {sections.map((section, index) => <a href={`#${section.toLowerCase()}`}><span aria-hidden="true">0{index + 1}</span>{section}</a>)}
+      </nav>
+      <section id="overview" class="content-section" aria-labelledby="overview-title">
+        <div class="section-label">{sectionLabel("Overview")}</div>
+        <div class="section-content">
+          <h2 id="overview-title">{project.question}</h2>
+          <p class="lead">{project.introduction}</p>
+          <ul class="stack" aria-label="Technology stack">{project.tools.map(tool => <li>{tool}</li>)}</ul>
+        </div>
+      </section>
+      {project.artwork && <section id="characters" class="content-section characters-section" aria-labelledby="characters-title">
+        <div class="section-label">{sectionLabel("Characters")}</div>
+        <div class="section-content">
+          <h2 id="characters-title">Meet the competing instincts.</h2>
+          <p class="lead">Each portrait belongs to a preset personality in the simulation. Explore the cast to see how its priorities shape the decisions it makes.</p>
+          <CharacterGallery artwork={project.artwork} />
+        </div>
+      </section>}
+      <figure class="dashboard">
+        <a href={project.screenshot.src} aria-label={`Open full-size ${project.name} screenshot`}>
+          <div class="window-bar" aria-hidden="true"><span class="window-dots">● ● ●</span><span>{project.name} / Local dashboard</span><span>↗</span></div>
+          <Image src={project.screenshot} alt={project.screenshotAlt} widths={[640, 1024, 1600, 2300]} sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1280px) 90vw, 1200px" format="webp" loading="lazy" />
+        </a>
+        <figcaption>{project.screenshotCaption} <span>Select the image to view full size.</span></figcaption>
+      </figure>
+      <section id="workflow" class="content-section" aria-labelledby="workflow-title">
+        <div class="section-label">{sectionLabel("Workflow")}</div>
+        <div class="section-content">
+          <h2 id="workflow-title">{project.workflowTitle ?? "From input to a release decision."}</h2>
+          <ol class="workflow">{project.workflow.map((step, index) => <li><span class="step-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>
+          <div class="decisions">{project.decisions.map(decision => <article><h3>{decision.title}</h3><p>{decision.description}</p></article>)}</div>
+        </div>
+      </section>
+      <section id="scenarios" class="content-section" aria-labelledby="scenarios-title">
+        <div class="section-label">{sectionLabel("Scenarios")}</div>
+        <div class="section-content">
+          <h2 id="scenarios-title">{project.scenariosTitle ?? "Make the behavior visible."}</h2>
+          <div class="scenarios">{project.scenarios.map((scenario, index) => <article><span class="scenario-index">{project.scenarioLabel ?? "Experiment"} 0{index + 1}</span><h3>{scenario.name}</h3><p>{scenario.description}</p></article>)}</div>
+          <p class="note">{project.scenarioNote}</p>
+          <aside class="scope"><h3>What this demo establishes</h3><p>{project.limits}</p></aside>
+        </div>
+      </section>
+      <section id="explore" class="content-section" aria-labelledby="explore-title">
+        <div class="section-label">{sectionLabel("Explore")}</div>
+        <div class="section-content">
+          <h2 id="explore-title">Take a closer look.</h2>
+          <div class="explore-grid">
+            <div><h3>Run it locally</h3><p>{project.prerequisites}</p><pre><code>{project.commands}</code></pre><p class="note">Then open <code>{project.localAddress}</code> in your browser.</p></div>
+            <div class="source-links"><h3>Inside the repository</h3><a href={project.repo}>Source code & README <span aria-hidden="true">↗</span></a>{project.guides.map(guide => <a href={`${project.repo}/blob/main/${guide.path}`}>{guide.label}<span aria-hidden="true">↗</span></a>)}</div>
+          </div>
+        </div>
+      </section>
+      <div class="more-projects"><a class="back-link" href="/#projects">← Back to all projects</a>{otherProjects.map(other => <a class="next-project" href={`/projects/${other.slug}/`}><img src={other.logo} alt="" width="40" height="40" loading="lazy" /><span><small>Explore another project</small>{other.name}</span><span aria-hidden="true">→</span></a>)}</div>
+    </main>
+    <footer><a href="/">Oleg Volkov</a><span>{project.footer ?? "Built around the model’s entire lifecycle."}</span></footer>
+  </body>
+</html>
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { color-scheme: dark; scroll-behavior: smooth; --background: #0c1728; --surface: #13243a; --ink: #e6edf3; --muted: #adbfce; --line: #2b455c; background: var(--background); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  :global(body) { isolation: isolate; max-width: 1280px; margin: auto; padding: 0 2.5rem; }
+  :global(::selection) { background: var(--accent); color: var(--background); }
+  :global(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 5px; }
+  a { color: inherit; text-underline-offset: .25em; }
+  a:hover { color: var(--accent); }
+  p { color: var(--muted); line-height: 1.75; }
+  .skip-link { position: fixed; z-index: 30; top: 1rem; left: 1rem; padding: .8rem 1rem; background: var(--surface); transform: translateY(-200%); }
+  .skip-link:focus { transform: translateY(0); }
+  .site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  .wordmark { font-weight: 750; text-decoration: none; }
+  .wordmark span { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; margin-top: .3rem; }
+  .back-link { font-size: .875rem; text-decoration: none; }
+  .hero { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: 4rem; padding: 5rem 0; }
+  .eyebrow, .section-label, .scenario-index { font-size: .7rem; text-transform: uppercase; letter-spacing: .13em; }
+  .eyebrow { display: flex; align-items: center; gap: .75rem; color: var(--accent); margin: 0 0 1.25rem; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; }
+  h1 { font-size: clamp(3.25rem, 7.5vw, 6.2rem); line-height: 1; margin: 0 0 1.5rem; }
+  :global(html[data-artwork="true"]) { --background: #0c1920; --surface: #142830; --line: #2b454c; }
+  .arena-background { position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .2; background-image: linear-gradient(#54dfc41a 1px, transparent 1px), linear-gradient(90deg, #54dfc41a 1px, transparent 1px); background-size: 80px 80px; mask-image: linear-gradient(#000, transparent 85%); }
+  .hero-with-art { grid-template-columns: 1fr 1.15fr; gap: 2.5rem; }
+  .hero-with-art h1 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); }
+  .hero-with-art .eyebrow { font-size: .65rem; }
+  .hero-art { min-width: 0; margin: 0; }
+  .hero-art a { display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); border-radius: .75rem; box-shadow: 0 24px 70px #0003; }
+  .hero-art img { display: block; width: 100%; height: auto; }
+  .hero-art figcaption { color: var(--accent); text-transform: uppercase; letter-spacing: .15em; font-size: .6rem; text-align: center; margin-top: 1rem; }
+  .characters-section { border-top: 1px solid var(--line); }
+  .title-dot { color: var(--accent); }
+  .headline { color: var(--ink); font-size: clamp(1.25rem, 2.5vw, 1.65rem); line-height: 1.4; margin: 0 0 1rem; }
+  .hero-description { max-width: 53ch; margin: 0; }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; font-size: .875rem; }
+  .button { display: inline-flex; justify-content: center; align-items: center; gap: 2rem; min-height: 48px; padding: .8rem 1.2rem; border-radius: .3rem; background: var(--accent); color: var(--background); text-decoration: none; font-weight: 650; }
+  .button:hover { color: var(--background); background: color-mix(in srgb, var(--accent) 80%, white); }
+  .text-link { color: var(--accent); text-decoration: none; padding: .7rem 0; }
+  .hero-logo { display: grid; place-items: center; min-width: 0; }
+  .hero-logo img { display: block; width: min(100%, 208px); height: auto; }
+  .mobile-hero-logo { display: none; }
+  .project-nav { display: flex; position: sticky; top: 0; z-index: 10; border-block: 1px solid var(--line); background: var(--background); }
+  .project-nav a { display: flex; gap: .75rem; flex: 1; padding: 1.1rem .75rem; font-size: .8rem; text-decoration: none; }
+  .project-nav a:hover { background: var(--surface); }
+  .project-nav a span { color: var(--accent); font-size: .7rem; }
+  .content-section { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2rem; padding: 5rem 0; scroll-margin-top: 3.25rem; }
+  .content-section + .content-section { border-top: 1px solid var(--line); }
+  .section-label { display: flex; align-items: flex-start; flex-direction: column; gap: 1.5rem; color: var(--accent); padding-top: .7rem; }
+  h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.15; margin: 0 0 1.5rem; max-width: 26ch; }
+  .lead { font-size: 1.05rem; margin: 0; max-width: 75ch; }
+  .stack { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1.75rem 0 0; padding: 0; }
+  .stack li { font-size: .72rem; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .25rem; color: var(--muted); background: var(--surface); }
+  .dashboard { margin: 0 0 1rem; }
+  .dashboard > a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: .7rem; text-decoration: none; background: var(--surface); }
+  .dashboard img { width: 100%; height: auto; display: block; }
+  .window-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem; color: var(--muted); font-size: .7rem; }
+  .window-dots { color: var(--accent); font-size: .6rem; letter-spacing: .2em; }
+  figcaption { color: var(--muted); font-size: .75rem; line-height: 1.6; margin: 1rem 0 0; }
+  figcaption span { opacity: .85; }
+  .workflow { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 2.5rem 0; padding: 0; }
+  .workflow li { border-top: 2px solid var(--accent); padding: 1.2rem 1rem 0 0; position: relative; }
+  .workflow li:not(:last-child)::after { content: "→"; position: absolute; right: 1rem; top: .9rem; color: var(--accent); }
+  .step-number { color: var(--accent); font-size: .75rem; }
+  h3 { font-size: 1rem; line-height: 1.4; font-weight: 600; margin: .8rem 0 .5rem; }
+  .workflow p { font-size: .8rem; line-height: 1.7; }
+  .decisions article { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; border-top: 1px solid var(--line); padding: 1.5rem 0; }
+  .decisions h3, .decisions p { margin: 0; }
+  .decisions p { font-size: .9rem; }
+  .scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 2.5rem; }
+  .scenarios article { display: flex; flex-direction: column; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1.25rem; }
+  .scenario-index { color: var(--muted); font-size: .6rem; }
+  .scenarios h3 { margin-top: 1.25rem; font-size: 1.05rem; }
+  .scenarios p { font-size: .85rem; margin: .5rem 0 0; }
+  .note { font-size: .78rem; }
+  .scope { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--background)); }
+  .scope h3 { margin-top: 0; }
+  .scope p { font-size: .85rem; margin-bottom: 0; }
+  .explore-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+  .explore-grid p { font-size: .85rem; }
+  pre { max-width: 100%; overflow-x: auto; padding: 1.25rem; border: 1px solid var(--line); border-radius: .4rem; background: #081220; color: var(--accent); font-size: .8rem; line-height: 1.9; }
+  .source-links a { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: .85rem; text-decoration: none; }
+  .source-links a span { color: var(--accent); }
+  .more-projects { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); }
+  .next-project { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+  .next-project small { display: block; color: var(--muted); font-size: .65rem; margin-bottom: .3rem; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); font-size: .75rem; color: var(--muted); }
+  footer a { text-decoration: none; }
+  @media (max-width: 1000px) { .hero { gap: 2rem; } .content-section { grid-template-columns: 130px minmax(0, 1fr); gap: 1.5rem; } .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; } .scenarios { grid-template-columns: 1fr; } .scenarios article { padding: 1.5rem; } .explore-grid { gap: 1.5rem; } }
+  @media (max-width: 760px) {
+    :global(body) { padding: 0 1rem; }
+    .site-header { padding: 1.25rem 0; }
+    .wordmark { font-size: .875rem; }
+    .wordmark span { max-width: 24ch; font-size: .65rem; line-height: 1.5; }
+    .back-link { font-size: .75rem; }
+    .hero { grid-template-columns: 1fr; padding: 2.5rem 0; gap: 2rem; }
+    h1 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+    .hero-with-art { grid-template-columns: 1fr; }
+    .hero-with-art .eyebrow { font-size: .58rem; line-height: 1.6; }
+    .hero-description { font-size: .9rem; }
+    .hero-logo { display: none; }
+    .hero-title-row { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; margin-bottom: 1.5rem; }
+    .hero-title-row h1 { margin: 0; font-size: clamp(2rem, 10.5vw, 4.5rem); }
+    .hero-with-art .hero-title-row h1 { font-size: clamp(2rem, 10vw, 3.8rem); }
+    .mobile-hero-logo { display: block; justify-self: center; width: clamp(2rem, 10vw, 3rem); height: auto; transform: translateX(12px); }
+    .project-nav a { justify-content: center; padding: 1rem .25rem; font-size: .72rem; }
+    .project-nav a span { display: none; }
+    .content-section { grid-template-columns: 1fr; padding: 3rem 0; gap: 1rem; }
+    .section-label { flex-direction: row; justify-content: space-between; align-items: center; padding: 0; }
+    .lead { font-size: .9rem; }
+    .window-bar { font-size: .6rem; padding: .75rem; }
+    .window-dots { display: none; }
+    .decisions article { grid-template-columns: 1fr; gap: .75rem; }
+    .explore-grid { grid-template-columns: 1fr; }
+    .more-projects { flex-direction: column; align-items: flex-start; }
+    .next-project { width: 100%; }
+    .next-project > span:last-child { margin-left: auto; }
+    footer { padding-bottom: 4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
+</style>
