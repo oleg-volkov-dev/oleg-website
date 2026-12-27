@@ -37,8 +37,11 @@ const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).pad
     <main id="main" tabindex="-1">
       <section class:list={["hero", { "hero-with-art": project.artwork }]} aria-labelledby="project-title">
         <div class="hero-copy">
-          <p class="eyebrow">{project.artwork && <img src={project.logo} alt={project.logoAlt} width="32" height="32" />}{project.category}</p>
-          <h1 id="project-title">{project.name}<span class="title-dot">.</span></h1>
+          <p class="eyebrow">{project.category}</p>
+          <div class="hero-title-row">
+            <h1 id="project-title">{project.name}<span class="title-dot">.</span></h1>
+            <img class="mobile-hero-logo" src={project.logo} alt="" width="40" height="40" />
+          </div>
           <p class="headline">{project.headline}</p>
           <p class="hero-description">{project.description}</p>
           <div class="hero-actions">
@@ -53,18 +56,15 @@ const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).pad
             </a>
             <figcaption>A cast of competing instincts.</figcaption>
           </figure>
-        ) : <div class="brand-panel">
-          <span class="brand-caption">Observe · Evaluate · Release</span>
-          <div class="brand-orbit"><img src={project.logo} alt={project.logoAlt} width="160" height="160" fetchpriority="high" /></div>
-          <span class="brand-name">{project.name}</span>
-          <span class="brand-caption">An MLOps project by Oleg Volkov</span>
+        ) : <div class="hero-logo" aria-hidden="true">
+          <img src={project.logo} alt="" width="208" height="208" fetchpriority="high" />
         </div>}
       </section>
       <nav class="project-nav" aria-label="Project sections">
         {sections.map((section, index) => <a href={`#${section.toLowerCase()}`}><span aria-hidden="true">0{index + 1}</span>{section}</a>)}
       </nav>
       <section id="overview" class="content-section" aria-labelledby="overview-title">
-        <div class="section-label"><span>{sectionLabel("Overview")}</span><img src={project.logo} alt="" width="32" height="32" loading="lazy" /></div>
+        <div class="section-label">{sectionLabel("Overview")}</div>
         <div class="section-content">
           <h2 id="overview-title">{project.question}</h2>
           <p class="lead">{project.introduction}</p>
@@ -134,7 +134,7 @@ const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).pad
   .wordmark span { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; margin-top: .3rem; }
   .back-link { font-size: .875rem; text-decoration: none; }
   .hero { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: 4rem; padding: 5rem 0; }
-  .eyebrow, .section-label, .brand-caption, .scenario-index { font-size: .7rem; text-transform: uppercase; letter-spacing: .13em; }
+  .eyebrow, .section-label, .scenario-index { font-size: .7rem; text-transform: uppercase; letter-spacing: .13em; }
   .eyebrow { display: flex; align-items: center; gap: .75rem; color: var(--accent); margin: 0 0 1.25rem; }
   h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; }
   h1 { font-size: clamp(3.25rem, 7.5vw, 6.2rem); line-height: 1; margin: 0 0 1.5rem; }
@@ -143,7 +143,6 @@ const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).pad
   .hero-with-art { grid-template-columns: 1fr 1.15fr; gap: 2.5rem; }
   .hero-with-art h1 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); }
   .hero-with-art .eyebrow { font-size: .65rem; }
-  .hero-with-art .eyebrow img { flex-shrink: 0; }
   .hero-art { min-width: 0; margin: 0; }
   .hero-art a { display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); border-radius: .75rem; box-shadow: 0 24px 70px #0003; }
   .hero-art img { display: block; width: 100%; height: auto; }
@@ -156,12 +155,9 @@ const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).pad
   .button { display: inline-flex; justify-content: center; align-items: center; gap: 2rem; min-height: 48px; padding: .8rem 1.2rem; border-radius: .3rem; background: var(--accent); color: var(--background); text-decoration: none; font-weight: 650; }
   .button:hover { color: var(--background); background: color-mix(in srgb, var(--accent) 80%, white); }
   .text-link { color: var(--accent); text-decoration: none; padding: .7rem 0; }
-  .brand-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 340px; padding: 2rem 1rem; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 1rem; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 12%, var(--background)), var(--background)); }
-  .brand-caption { color: var(--muted); text-align: center; font-size: .58rem; letter-spacing: .14em; }
-  .brand-orbit { display: grid; place-items: center; width: 220px; height: 220px; margin: 1rem 0; border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 50%; position: relative; }
-  .brand-orbit::before { content: ""; position: absolute; inset: -15px; border: 1px dashed color-mix(in srgb, var(--accent) 13%, transparent); border-radius: 50%; }
-  .brand-orbit img { width: 140px; height: 140px; transform: rotate(-6deg); box-shadow: 0 20px 60px #0004; border-radius: 27%; }
-  .brand-name { margin: .5rem 0 .75rem; font-size: 1.2rem; font-weight: 650; }
+  .hero-logo { display: grid; place-items: center; min-width: 0; }
+  .hero-logo img { display: block; width: min(100%, 208px); height: auto; }
+  .mobile-hero-logo { display: none; }
   .project-nav { display: flex; position: sticky; top: 0; z-index: 10; border-block: 1px solid var(--line); background: var(--background); }
   .project-nav a { display: flex; gap: .75rem; flex: 1; padding: 1.1rem .75rem; font-size: .8rem; text-decoration: none; }
   .project-nav a:hover { background: var(--surface); }
@@ -218,21 +214,17 @@ const sectionLabel = (name: string) => `${String(sections.indexOf(name) + 1).pad
     .hero { grid-template-columns: 1fr; padding: 2.5rem 0; gap: 2rem; }
     h1 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
     .hero-with-art { grid-template-columns: 1fr; }
-    .hero-with-art h1 { font-size: clamp(2rem, 10vw, 3.8rem); }
     .hero-with-art .eyebrow { font-size: .58rem; line-height: 1.6; }
     .hero-description { font-size: .9rem; }
-    .brand-panel { min-height: 0; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.25rem; justify-items: start; padding: 1.25rem; }
-    .brand-panel > .brand-caption:first-child { display: none; }
-    .brand-orbit { grid-row: span 2; width: auto; height: auto; margin: 0; border: 0; }
-    .brand-orbit::before { display: none; }
-    .brand-orbit img { width: 72px; height: 72px; }
-    .brand-name { align-self: end; margin: 0; }
-    .brand-panel > .brand-caption:last-child { align-self: start; text-align: left; font-size: .5rem; line-height: 1.6; }
+    .hero-logo { display: none; }
+    .hero-title-row { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; margin-bottom: 1.5rem; }
+    .hero-title-row h1 { margin: 0; font-size: clamp(2rem, 10.5vw, 4.5rem); }
+    .hero-with-art .hero-title-row h1 { font-size: clamp(2rem, 10vw, 3.8rem); }
+    .mobile-hero-logo { display: block; justify-self: center; width: clamp(2rem, 10vw, 3rem); height: auto; transform: translateX(12px); }
     .project-nav a { justify-content: center; padding: 1rem .25rem; font-size: .72rem; }
     .project-nav a span { display: none; }
     .content-section { grid-template-columns: 1fr; padding: 3rem 0; gap: 1rem; }
     .section-label { flex-direction: row; justify-content: space-between; align-items: center; padding: 0; }
-    .section-label img { width: 24px; height: 24px; }
     .lead { font-size: .9rem; }
     .window-bar { font-size: .6rem; padding: .75rem; }
     .window-dots { display: none; }
