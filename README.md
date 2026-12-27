@@ -1,134 +1,172 @@
 # Oleg Volkov’s portfolio
 
-An Astro portfolio for oleg-volkov.com. Edit the homepage in
-`src/pages/index.astro` and project content in `src/data/projects.ts`.
+A static portfolio for an MLOps / AI infrastructure engineer, built with Astro,
+TypeScript, and CSS. It combines a resume-style homepage with dedicated pages
+for DriftWatch, CanaryVision, and Snitchilibrium.
 
-The homepage flows through Overview, Experience, Projects, Education, Skills, and Contact,
-with direct links at `#overview`, `#experience`, `#projects`, `#education`, `#skills`, and `#contact`.
-A fixed menu on the right highlights the section being read and provides smooth
-scrolling between sections. On smaller screens it uses compact labels. Links also
-work without JavaScript, and scrolling respects reduced-motion preferences.
+The repository is `oleg-volkov-dev/oleg-website`. The site URL configured in
+[`astro.config.mjs`](astro.config.mjs) is `https://oleg-volkov.com`.
 
-The decorative pipeline background lives in `src/components/PipelineBackground.astro`.
-Its slow animation respects reduced-motion preferences and can be paused with the
-button in the bottom-left corner.
+## Site structure
 
-Update your degree and certifications in
-the `degrees` and `certifications` arrays near the top of `src/pages/index.astro`.
-Each entry has a `title` and `institution`, with optional `period` and `url` fields
-for dates and a credential link or PDF. The degree entry uses
-`images/uoregon-logo.png` through its optional `logo` field. Empty lists show “details coming soon.”
+| Page | Content |
+| --- | --- |
+| `/` | Overview, experience, projects, education, skills, and contact |
+| `/projects/driftwatch/` | Drift monitoring, model evaluation, and release decisions |
+| `/projects/canaryvision/` | Image classification, staged rollouts, and rollback |
+| `/projects/snitchilibrium/` | Agent simulation, cooperation, betrayal, and character profiles |
 
-Update roles in the `workExperience` array in the same file, most recent first.
-Each entry has `role`, `company`, and `period` fields, with optional `location`,
-`description`, `highlights` (a list of bullet points), and `url` (the employer’s
-website). The Experience section shows a placeholder until roles are added.
+The homepage has section navigation with an active-section indicator. On mobile,
+a **Sections** button opens the menu, and work experience details can be expanded
+individually. Anchor links and work experience content remain available without
+JavaScript.
 
-The resume content includes the three MiCROTEC roles, University of Oregon degree,
-and credentials. Edit `skillGroups` for technical skills and `languages` for spoken
-languages. Keep hands-on exposure qualifiers with the relevant skills.
+Project cards lead to pages generated from a shared template and data model.
+Each page includes an overview, technology stack, dashboard screenshot, workflow,
+scenarios, limitations, local setup instructions, and repository links. A sticky
+section bar and links to the other projects provide navigation.
 
-Edit the `contact` object near the top of `src/pages/index.astro` to update the
-email address and full LinkedIn profile URL. Email opens a new message in the
-visitor’s mail app. Empty contact fields show a placeholder instead of a broken link.
-The portfolio omits your phone number; the source resume PDF is not included in the site.
+The project pages share typography, spacing, and responsive layouts, with a
+separate accent color and logo for each project. DriftWatch and CanaryVision
+show upright logos beside the desktop introduction. All three pages use small
+logos beside their titles on mobile. Snitchilibrium also includes illustrated
+title artwork, a selectable gallery of 13 characters, and terrain illustrations;
+all character profiles remain visible when JavaScript is disabled.
 
-The profile photo is imported from `images/Profile.webp`. Replace that file to
-update it, or change the import near the top of `src/pages/index.astro`.
-Astro generates responsive WebP images with a centered 4:5 crop at build time.
+The homepage, DriftWatch, and CanaryVision use an animated pipeline background
+with a pause control. Snitchilibrium uses a static arena grid. Animation and
+smooth scrolling respect reduced-motion preferences.
 
 ## Run locally
 
-### With Docker (recommended)
+Run commands from the repository root. Choose Docker or a local Node.js setup;
+both use port 4321 by default.
 
-Start Docker Desktop, then from this repository run:
+### Docker
+
+Install Docker with Compose support and start the Docker daemon (Docker Desktop
+on macOS). Then run:
 
 ```sh
 ./scripts/dev.sh up
 ```
 
-This installs the locked dependencies inside Docker, starts the site in the
-background, and waits until it responds. Open <http://localhost:4321>.
-Edits to the source files reload automatically. No local Node.js install is needed.
-Run the same command after changing dependencies; it recreates the development
-container, and each container start runs `npm ci`.
-
-When finished:
+Open <http://localhost:4321>. The script recreates the development container,
+installs locked dependencies with `npm ci`, and waits for the server to respond.
+Source files are mounted into the container, so edits reload automatically.
+Dependencies live in a Docker volume; no host Node.js installation is required.
+Run `up` again after changing dependencies.
 
 ```sh
-./scripts/dev.sh down
+./scripts/dev.sh status  # Show container status
+./scripts/dev.sh logs    # Follow logs; Ctrl+C stops following
+./scripts/dev.sh down    # Stop and remove the development container and network
 ```
 
-This runs `docker compose down`, which is enough to stop this Docker setup:
-it stops and removes the project's containers and network. It keeps the Docker
-image and dependency volume so they can be reused. It also keeps local files
-such as `node_modules/`, `.astro/`, and `dist/`; these are ignored by Git.
-Docker Desktop itself remains running; you can quit it afterward if desired.
+Stopping the setup preserves the dependency volume and local files. To reset
+Docker dependencies, run `docker compose down --volumes`, then start it again.
+This removes the Compose dependency volume, not the host's `node_modules/`.
 
-Other useful commands:
+### Local Node.js
 
-```sh
-./scripts/dev.sh logs    # Follow logs; Ctrl+C only exits the log viewer
-./scripts/dev.sh status  # Check container status
-```
-
-For a fresh Docker dependency volume, run `docker compose down --volumes`.
-This deletes the project's Docker dependency volume; the next `up` reinstalls it.
-It does not delete your source files or local `node_modules/`.
-
-### Without Docker
-
-Use Node.js 24:
+Use Node.js 24 to match the Docker environment:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local address printed in the terminal. Press **Ctrl+C** in that terminal
-to stop the server. `docker compose down` does not stop a server launched directly
-with npm. Run `npm run build` to produce the static site in `dist/`.
+Open the URL printed by Astro, normally <http://localhost:4321>. Press **Ctrl+C**
+to stop it. The Docker helper does not stop a server launched directly with npm.
 
-### What belongs in Git
+## Build and preview
 
-Commit source files, configuration, scripts, `package.json`, and
-`package-lock.json`. The `.gitignore` excludes installed dependencies, generated
-output, local environment files, logs, and editor/OS files. Ignoring these files
-keeps them out of Git's changes list without deleting them from disk.
+With local Node.js:
 
-## Publish
+```sh
+npm run build
+npm run preview
+```
 
-Push this directory to the public GitHub repository
-`oleg-volkov-dev/oleg-volkov-dev.github.io` on the main branch.
-Select Settings → Pages → Source → GitHub Actions in the repository.
-The included workflow deploys on pushes to main and supports manual runs.
-Set the custom domain to `oleg-volkov.com` in Pages before pointing DNS at it.
+The build generates the static site in `dist/`, including all project routes
+and optimized images. Preview serves that build locally; open the URL printed
+by Astro. Rebuild after changing source files to update the preview.
 
-## Project pages
+To build inside the running development container instead:
 
-Homepage cards open `/projects/driftwatch/`, `/projects/canaryvision/`, and
-`/projects/snitchilibrium/`.
-`src/pages/projects/[slug].astro` generates each page from the shared, typed
-project list in `src/data/projects.ts`. Each entry includes its overview,
-workflow, scenarios, limitations, setup instructions, and repository guides.
-Copy is curated from the projects’ local READMEs and documentation; update it
-when project behavior changes.
+```sh
+docker compose exec -T web npm run build
+```
 
-To add a project, add an entry to that list, put its SVG logo in
-`public/projects/`, and import its dashboard screenshot from `images/projects/`.
-The homepage card and dedicated page are generated together. Use the same square
-logo format for a consistent project identity; `accent`, `logo`, and `logoAlt`
-control the card, page accents, hero emblem, and favicon.
+Because the repository is mounted into the container, the generated `dist/`
+directory is also available on the host.
 
-Project icons, dashboard screenshots, and Snitchilibrium’s title, character,
-and terrain artwork are copied from their source repositories. Assets are bundled locally, so builds and page
-loads do not depend on those sibling repositories or remote image hosts.
+There is currently no automated test or lint script in `package.json`. Before
+publishing, run the build and check the homepage and all three project pages at
+desktop and mobile widths. Check section links, the mobile menu, experience
+expanders, and character selection. The gallery should also expose all profiles
+with JavaScript disabled.
 
-Snitchilibrium’s artwork and character profiles live in
-`src/data/snitchilibrium-artwork.ts`. Its optional `artwork` entry enables the
-illustrated hero and character gallery; the gallery shows every profile when
-JavaScript is unavailable. `workflowTitle`, `scenariosTitle`, `scenarioLabel`,
-and `footer` let projects adapt the shared copy to their subject.
+## Edit content and styling
 
-Project pages intentionally omit large numeric stat blocks. Keep any necessary
-technical numbers in the explanations where they have context.
+| File or directory | What to edit |
+| --- | --- |
+| [`src/pages/index.astro`](src/pages/index.astro) | Homepage content, resume data, contact links, navigation, and homepage styles |
+| [`src/data/projects.ts`](src/data/projects.ts) | Shared project data for homepage cards and dedicated pages |
+| [`src/pages/projects/[slug].astro`](src/pages/projects/[slug].astro) | Shared project layout, section navigation, responsive logos, and page styles |
+| [`src/components/ProjectCard.astro`](src/components/ProjectCard.astro) | Homepage project card layout and styling |
+| [`src/components/CharacterGallery.astro`](src/components/CharacterGallery.astro) | Character selection, profiles, and terrain presentation |
+| [`src/data/snitchilibrium-artwork.ts`](src/data/snitchilibrium-artwork.ts) | Snitchilibrium artwork imports, character descriptions, and terrain content |
+| [`src/components/PipelineBackground.astro`](src/components/PipelineBackground.astro) | Pipeline illustration, animation, and pause control |
+| [`images/`](images/) | Profile photo, university logo, screenshots, and illustrated artwork |
+| [`public/projects/`](public/projects/) | SVG project logos, also used as project-page favicons |
+| [`astro.config.mjs`](astro.config.mjs) | Site URL used to generate project canonical links |
+| [`compose.yaml`](compose.yaml) and [`scripts/dev.sh`](scripts/dev.sh) | Docker development setup and helper commands |
+
+Homepage data lives near the top of `index.astro`: `workExperience`, `degrees`,
+`certifications`, `skillGroups`, `languages`, `contact`, and `github`. Roles are
+listed most recent first. The profile photo is `images/Profile.webp`; the
+University of Oregon logo is `images/uoregon-logo.png`.
+
+Project copy is curated from the projects' source repositories. Update the
+workflow descriptions, limitations, commands, and guide links when those
+projects change. This portfolio displays their documentation and screenshots;
+it does not run their services or simulation.
+
+### Add or update a project
+
+1. Add a square SVG logo under `public/projects/` and a screenshot under
+   `images/projects/`.
+2. Import the screenshot in `src/data/projects.ts` and add an entry matching
+   the `Project` type. Use a unique `slug`, set the accent color and repository
+   URL, and fill in the page content, screenshot alt text, and guide paths.
+3. Build and inspect the generated card and `/projects/<slug>/` page. Both are
+   generated automatically from the same entry, along with links from the
+   other project pages.
+
+The optional `artwork` field enables the illustrated hero and character gallery
+currently used by Snitchilibrium. `workflowTitle`, `scenariosTitle`,
+`scenarioLabel`, and `footer` customize wording within the shared layout.
+
+Keep image assets local. Astro generates responsive WebP variants for imported
+images; files under `public/` are served as-is. The project assets are bundled
+copies, so the build does not require the sibling project repositories.
+
+## Deployment
+
+Deploy the contents of `dist/` to a static host after a successful build. The
+site uses root-relative links and is configured for a domain root, not a
+repository-name subpath. Update `astro.config.mjs` if the public URL changes.
+
+This repository currently contains no GitHub Actions deployment workflow or
+`CNAME` file. Deployment automation, hosting settings, and custom-domain DNS
+must be configured separately; a push to `main` alone does not establish a
+deployment process in this repository. The Docker Compose service is for local
+development.
+
+## Generated and local files
+
+Commit source files, assets, configuration, `package.json`, and
+`package-lock.json`. The `.gitignore` excludes `node_modules/`, `.astro/`,
+`dist/`, local environment files, logs, and editor/OS files. These directories
+are generated locally and are not required in a source commit.
